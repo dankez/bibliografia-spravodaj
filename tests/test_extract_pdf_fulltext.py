@@ -117,6 +117,22 @@ def test_spravodaj_page_start_is_resolved_from_issue_map():
     assert (start, end) == (4, 10)
 
 
+def test_verified_scalar_issue_offset_overrides_inferred_page_map():
+    article = {
+        "id": 2536,
+        "pages": "3",
+        "pdf_page_start": 3,
+        "pdf_url": "https://sss.sk/wp-content/uploads/2021/05/Spravodaj_2013_kongres.pdf",
+    }
+
+    start, end, error = fulltext.resolve_article_physical_page_range(
+        article, 3, 3, {3: 3}, pdf_pages=100,
+    )
+
+    assert error is None
+    assert (start, end) == (5, 5)
+
+
 def test_resolve_article_physical_page_range_falls_back_to_legacy_offset():
     article = {"pages": "57", "pdf_page_offset": 2}
 
@@ -205,6 +221,11 @@ def test_text_quality_metrics_flags_missing_diacritic_tokens():
 
     assert metrics["bad_diacritic_token_count"] >= 5
     assert "Zahranicné" in metrics["bad_diacritic_token_examples"]
+
+
+def test_text_quality_metrics_does_not_flag_correct_slovak_words():
+    metrics = fulltext.text_quality_metrics("Táto akcia chráni mnoho slovenských jaskýň.")
+    assert metrics["bad_diacritic_token_count"] == 0
 
 
 def test_should_reocr_text_layer_uses_font_unicode_and_bad_tokens():

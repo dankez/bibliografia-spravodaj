@@ -1,4 +1,4 @@
-const safeTheme = (value) => (['default', 'dark'].includes(value) ? value : 'default');
+const safeTheme = (value) => (['default', 'dark', 'warm'].includes(value) ? value : 'default');
 
 function applyTheme(value) {
   const theme = safeTheme(value);

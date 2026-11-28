@@ -81,7 +81,10 @@ const risContent = `TY  - JOUR\nT1  - ${art.title}\n` +
   `JO  - ${journal}\nPY  - ${art.year}\nVL  - ${art.volume || 'I'}\nIS  - ${art.issue}\nSP  - ${firstPage}\nEP  - ${lastPage}\nUR  - ${art.pdf_url || ''}\nER  - `;
 ---
 
-<Layout title={`${art.title} — ${art.journal_short_title || 'Spravodaj SSS'}`}>
+<Layout
+  title={`${art.title} — ${art.journal_short_title || 'Spravodaj SSS'}`}
+  description={articleAbstract || `${authorsStr}. ${art.title}. ${journal}, ${art.year}.`}
+>
   <!-- Google Scholar / Highwire Press Meta Tags -->
   <meta slot="head" name="citation_title" content={art.title} />
   {art.authors.map(auth => (

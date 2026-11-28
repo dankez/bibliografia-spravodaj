@@ -450,7 +450,10 @@ const generatedAt = reviewSummary.source_generated_at || reviewSummary.generated
 
       const metrics = document.createElement('dl');
       metrics.className = 'review-metrics';
-      appendMetric(metrics, 'Status', textValue(incident.status, '-'));
+      const extractionStatus = incident.status === 'missing_page_range'
+        ? 'Chýbali strany'
+        : textValue(incident.status, '-');
+      appendMetric(metrics, 'Posledná extrakcia', extractionStatus);
       appendMetric(metrics, 'Zdroj', textValue(incident.text_source, 'pdftotext'));
       appendMetric(metrics, 'Znaky', textValue(incident.text_chars, 0));
       appendMetric(metrics, 'Slová', textValue(incident.words, 0));

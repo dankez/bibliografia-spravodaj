@@ -4,13 +4,23 @@ import packageInfo from '../../package.json';
 
 interface Props {
 	title?: string;
+	description?: string;
 }
 
-const { title = "Spravodaj SSS — Bibliografický portál" } = Astro.props;
+const {
+	title = "Spravodaj SSS — Bibliografický portál",
+	description = "Online bibliografický a informačný portál časopisu Spravodaj Slovenskej speleologickej spoločnosti. Prehľad článkov, speleologických výskumov a jaskyniarskych príspevkov.",
+} = Astro.props;
 const assetBase = import.meta.env.BASE_URL;
 const releaseDate = import.meta.env.PUBLIC_RELEASE_DATE || new Date().toISOString().slice(0, 10).replaceAll('-', '');
 const releaseSha = String(import.meta.env.PUBLIC_RELEASE_SHA || import.meta.env.CF_PAGES_COMMIT_SHA || 'local').slice(0, 7);
 const releaseLabel = `v${packageInfo.version}-beta.${releaseDate}+${releaseSha}`;
+const normalizedDescription = description.replace(/\s+/g, ' ').trim();
+const metaDescription = normalizedDescription.length > 160
+	? `${normalizedDescription.slice(0, 157).trimEnd()}...`
+	: normalizedDescription;
+const siteUrl = Astro.site ?? new URL('https://bibliografia.sss.sk/');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
 <!doctype html>
@@ -18,30 +28,16 @@ const releaseLabel = `v${packageInfo.version}-beta.${releaseDate}+${releaseSha}`
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/png" href="/brand/bibliografia-icon.png" />
 		<link rel="apple-touch-icon" href="/brand/bibliografia-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		
-		<script is:inline>
-			(() => {
-				try {
-					const mobile = window.matchMedia('(max-width: 1023px)');
-					const stored = localStorage.getItem('sss-theme');
-					const safeTheme = ['default', 'dark'].includes(stored) ? stored : 'default';
-					const applyTheme = () => {
-						document.documentElement.dataset.theme = mobile.matches && safeTheme === 'dark' ? 'default' : safeTheme;
-					};
-					applyTheme();
-					mobile.addEventListener?.('change', applyTheme);
-				} catch {
-					document.documentElement.dataset.theme = 'default';
-				}
-			})();
-		</script>
+		<script src={`${assetBase}theme-init.js`}></script>
 		
 		<!-- SEO Meta Tags -->
 		<title>{title}</title>
-		<meta name="description" content="Online bibliografický a informačný portál časopisu Spravodaj Slovenskej speleologickej spoločnosti. Prehľad článkov, speleologických výskumov a jaskyniarskych príspevkov." />
+		<meta name="description" content={metaDescription} />
 		
 		<!-- Dynamic Head Slot for Google Scholar & JSON-LD -->
 		<slot name="head" />

@@ -156,3 +156,72 @@ def test_corrected_articles_link_to_verified_pages():
         articles = {article["id"]: article for article in json.loads(path.read_text(encoding="utf-8"))}
         for article_id, expected_page in [(1502, 31), (2814, 45), (3993, 5), (3994, 8), (4133, 1), (4134, 4), (4135, 10), (4136, 19)]:
             assert pdf_page_links.linked_pdf_page(articles[article_id]) == expected_page
+
+
+def test_1979_article_has_verified_physical_page_but_open_text_review():
+    for path in [ROOT / "data/articles_with_urls.json", ROOT / "web/src/data/articles.json"]:
+        articles = {a["id"]: a for a in json.loads(path.read_text(encoding="utf-8"))}
+        article = articles[387]
+        assert (article["pages"], article["pdf_page_start"], article["pdf_page_end"]) == ("18", 19, 19)
+        assert pdf_page_links.linked_pdf_page(article) == 19
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    incident = next(row for row in queue["incidents"] if row["id"] == 387)
+    assert incident["primary_issue"] == "very_short_text"
+    assert incident["pdf_links"][0]["page"] == 19
+
+
+def test_aragonit_2000_missing_fulltexts_have_verified_page_ranges():
+    cases = {
+        3995: ("9-12", 11, 14),
+        3996: ("12-14", 14, 16),
+        3997: ("15-17", 17, 19),
+        3998: ("17-18", 19, 20),
+        3999: ("19-21", 21, 23),
+        4000: ("21-23", 23, 25),
+        4001: ("23-24", 25, 26),
+        4002: ("24-25", 26, 27),
+        4003: ("25", 27, 27),
+        4004: ("25-26", 27, 28),
+        4005: ("26-27", 28, 29),
+        4006: ("27", 29, 29),
+        4007: ("28", 30, 30),
+        4008: ("28-29", 30, 31),
+        4009: ("29", 31, 31),
+        4010: ("30-32", 32, 34),
+        4011: ("33-36", 35, 38),
+        4012: ("36-39", 38, 41),
+        4013: ("39-40", 41, 42),
+        4014: ("41-42", 43, 44),
+        4015: ("42-43", 44, 45),
+        4016: ("43-44", 45, 46),
+        4017: ("44-46", 46, 48),
+        4018: ("46-48", 48, 50),
+        4019: ("48", 50, 50),
+        4020: ("48-49", 50, 51),
+        4021: ("49", 51, 51),
+        4022: ("50", 52, 52),
+        4023: ("50-51", 52, 53),
+        4024: ("51", 53, 53),
+        4025: ("52", 54, 54),
+        4026: ("52", 54, 54),
+        4027: ("52-53", 54, 55),
+        4028: ("53", 55, 55),
+        4029: ("53-54", 55, 56),
+        4030: ("54", 56, 56),
+        4031: ("54-55", 56, 57),
+        4032: ("55", 57, 57),
+        4033: ("56", 58, 58),
+        4034: ("56", 58, 58),
+    }
+    for path in [ROOT / "data/articles_with_urls.json", ROOT / "web/src/data/articles.json"]:
+        articles = {a["id"]: a for a in json.loads(path.read_text(encoding="utf-8"))}
+        for article_id, (printed, start, end) in cases.items():
+            article = articles[article_id]
+            assert (article["pages"], article["pdf_page_start"], article["pdf_page_end"]) == (printed, start, end)
+            assert pdf_page_links.linked_pdf_page(article) == start
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    incidents = {row["id"]: row for row in queue["incidents"]}
+    for article_id, (printed, start, _) in cases.items():
+        assert incidents[article_id]["primary_issue"] == "empty_text"
+        assert incidents[article_id]["pages"] == printed
+        assert incidents[article_id]["pdf_links"][0]["page"] == start

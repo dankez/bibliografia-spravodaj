@@ -36,7 +36,6 @@ JOURNAL_DEFAULT_PDF_PAGE_OFFSETS = {
 }
 DIACRITIC_CHARS = set("ÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽáäčďéíĺľňóôŕšťúýž")
 BAD_TEXT_LAYER_TOKENS = {
-    "akcia",
     "bezpecnost",
     "cinnost",
     "clanku",
@@ -208,7 +207,7 @@ def resolve_article_physical_page_range(
         return physical_start, physical_end, None
 
     mapping = load_pdf_page_offsets().get(normalized_pdf_url(article.get("pdf_url")))
-    if isinstance(mapping, dict) and str(article.get("journal_id") or "spravodaj_sss") == "spravodaj_sss":
+    if mapping is not None and str(article.get("journal_id") or "spravodaj_sss") == "spravodaj_sss":
         physical_start = max(1, printed_start + pdf_page_offset(article, printed_page=printed_start))
         physical_end = max(physical_start, printed_end + pdf_page_offset(article, printed_page=printed_end))
         if pdf_pages is not None:

@@ -102,7 +102,7 @@ def test_export_adds_verified_override_when_no_chunks_exist(tmp_path, monkeypatc
 def test_published_index_keeps_corrected_text_and_article_boundaries():
     overrides = exporter.load_fulltext_overrides()
     ids = [289, 290, 291, 292, 1502, 2579, 2598, 2803, *range(2806, 2815),
-           3993, 3994, 4133, 4134, 4135, 4136]
+           3993, 3994, 4133, 4134, 4135, 4136, 4996, 5001, 5002]
     for article_id in ids:
         override = overrides[article_id]
         path = ROOT / "web" / "public" / "data" / "fulltext" / override["journal_id"] / f'{override["year"]}.json'
@@ -114,3 +114,169 @@ def test_published_index_keeps_corrected_text_and_article_boundaries():
     assert "ZATOPENÁ PRIEPASŤ MORSKÉ OKO" not in overrides[4133]["text"]
     assert "International Relations of the Speleologists" not in overrides[289]["text"]
     assert "BOCNA PRITOKOVA CHODBA DO RIECISKA" not in overrides[3994]["text"]
+    assert "PEDAGÓG JÁNOS EDE HANVAI" not in overrides[4996]["text"]
+    assert "MOŠNICKÁ JASKYŇA V ZAČIATKOCH" not in overrides[5001]["text"]
+
+
+def test_slovensky_kras_fulltexts_have_verified_ranges_and_leave_review_queue():
+    overrides = exporter.load_fulltext_overrides()
+    articles = {a["id"]: a for a in json.loads((ROOT / "web/src/data/articles.json").read_text())}
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, end, printed in [(4996, 47, "63-92"), (5001, 46, "179-211"), (5002, 48, "212-215")]:
+        article = articles[article_id]
+        assert article["pages"] == printed
+        assert article["pdf_page_start"] == overrides[article_id]["pdf_page_start"]
+        assert article["pdf_page_end"] == overrides[article_id]["pdf_page_end"] == end
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_spravodaj_fulltexts_use_verified_offset_pages():
+    cases = {
+        2536: (2013, 5, "Dear readers, dear cavers!", "chairman of the SSS"),
+        2554: (2022, 5, "Slovak cavers in 2022", "total 101 155"),
+        3505: (2022, 41, "Nebria", "Ján Lakota"),
+        3521: (2022, 43, "Diablova diera", "Smerovník"),
+        3525: (2022, 5, "speleo2025.org", "Petronela Ševčíková"),
+    }
+    overrides = exporter.load_fulltext_overrides()
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, (year, page, first, last) in cases.items():
+        override = overrides[article_id]
+        assert override["pdf_page_start"] == override["pdf_page_end"] == page
+        assert first in override["text"] and last in override["text"]
+        rows = json.loads((ROOT / f"web/public/data/fulltext/spravodaj_sss/{year}.json").read_text())
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_spravodaj_multi_page_fulltexts_include_verified_ends():
+    cases = {
+        2540: (11, 18, "Let dragons nest"),
+        2546: (43, 46, "not found any active watercourse"),
+        2547: (47, 67, "Both caves are open"),
+        2552: (90, 94, "penetration under Codula"),
+        2562: (26, 32, "Little Carpathians"),
+        2564: (36, 39, "20 individuals have been documented"),
+    }
+    overrides = exporter.load_fulltext_overrides()
+    articles = {a["id"]: a for a in json.loads((ROOT / "web/src/data/articles.json").read_text())}
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, (start, end, ending) in cases.items():
+        override = overrides[article_id]
+        assert (override["pdf_page_start"], override["pdf_page_end"]) == (start, end)
+        assert (articles[article_id]["pdf_page_start"], articles[article_id]["pdf_page_end"]) == (start, end)
+        assert ending in override["text"]
+        rows = json.loads((ROOT / f'web/public/data/fulltext/spravodaj_sss/{override["year"]}.json').read_text())
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_corrected_short_and_low_density_articles_have_complete_indexed_text():
+    cases = {
+        2826: (61, 61, "Ľudovít Gaál"),
+        2971: (63, 63, "Hasta pronto"),
+        3046: (93, 93, "Stav rezervného fondu"),
+        2995: (40, 40, "Kameninový banícky kahanec"),
+        3735: (69, 69, "Mikuláš Erdős"),
+        3356: (50, 51, "IX. ročník Zrazu"),
+        2833: (38, 41, "Piatra Altarului"),
+        2963: (36, 37, "dotiahnu do konca"),
+        3086: (28, 32, "posunuli poznanie"),
+        3114: (46, 54, "Mapu jaskyne bude stále musieť"),
+        3121: (19, 26, "Pramienky informácií"),
+        2561: (23, 25, "Map of the Partizánska Cave"),
+        2553: (95, 98, "Schmidl, A."),
+    }
+    overrides = exporter.load_fulltext_overrides()
+    articles = {a["id"]: a for a in json.loads((ROOT / "web/src/data/articles.json").read_text())}
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, (start, end, ending) in cases.items():
+        override = overrides[article_id]
+        assert (override["pdf_page_start"], override["pdf_page_end"]) == (start, end)
+        assert (articles[article_id]["pdf_page_start"], articles[article_id]["pdf_page_end"]) == (start, end)
+        assert ending in override["text"]
+        rows = json.loads((ROOT / f'web/public/data/fulltext/spravodaj_sss/{override["year"]}.json').read_text())
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_reextracted_corrupted_texts_have_verified_boundaries():
+    cases = {
+        3727: (17, 21, "nynější objevy"),
+        3315: (50, 53, "13 256 m"),
+        2848: (31, 34, "Celková hĺbka priepastí"),
+        2947: (11, 14, "V najväčšom priestore jaskyne"),
+        3063: (41, 42, "Foto: P. Huťka"),
+        3227: (10, 22, "Problémy a možnosti speleológie"),
+        3368: (13, 16, "Posledná skenovacia pozícia"),
+        3660: (32, 37, "Halda pred jaskyňou Duva"),
+    }
+    overrides = exporter.load_fulltext_overrides()
+    articles = {a["id"]: a for a in json.loads((ROOT / "web/src/data/articles.json").read_text())}
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, (start, end, ending) in cases.items():
+        override = overrides[article_id]
+        assert (override["pdf_page_start"], override["pdf_page_end"]) == (start, end)
+        assert (articles[article_id]["pdf_page_start"], articles[article_id]["pdf_page_end"]) == (start, end)
+        assert ending in override["text"]
+        rows = json.loads((ROOT / f'web/public/data/fulltext/spravodaj_sss/{override["year"]}.json').read_text())
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_verified_symbols_in_reextracted_articles_are_searchable():
+    overrides = exporter.load_fulltext_overrides()
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    assert "CaCO3 + CO2 + H2O → Ca(HCO3)2" in overrides[2903]["text"]
+    assert "← Rez štruktúrou" in overrides[3729]["text"]
+    assert "↓ Výsek geologickej mapy" in overrides[3729]["text"]
+    for article_id in (2903, 3729):
+        override = overrides[article_id]
+        rows = json.loads((ROOT / f'web/public/data/fulltext/spravodaj_sss/{override["year"]}.json').read_text())
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_two_page_articles_include_their_continuations_without_neighbors():
+    cases = {
+        2965: (41, 42, "39-40", "ostáva v rovine teórií", "Skalní duchovia"),
+        3084: (22, 23, "20-21", "výskytu megalodontovej fauny", "Vtáčej jaskyne možno ďalej"),
+    }
+    overrides = exporter.load_fulltext_overrides()
+    articles = {a["id"]: a for a in json.loads((ROOT / "web/src/data/articles.json").read_text())}
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, (start, end, pages, included, excluded) in cases.items():
+        override = overrides[article_id]
+        assert (override["pdf_page_start"], override["pdf_page_end"]) == (start, end)
+        assert (articles[article_id]["pages"], articles[article_id]["pdf_page_end"]) == (pages, end)
+        assert included in override["text"] and excluded not in override["text"]
+        rows = json.loads((ROOT / f'web/public/data/fulltext/spravodaj_sss/{override["year"]}.json').read_text())
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])
+
+
+def test_2007_reviews_exclude_neighbor_and_graphic_artifacts():
+    overrides = exporter.load_fulltext_overrides()
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    first, second = overrides[2352]["text"], overrides[2353]["text"]
+    assert "Moravský kras oplatí navštíviť" in first
+    assert "Netuctová dvanástka" not in first
+    assert "skupiny alebo klubu SSS" in second and "\ufffd" not in second
+    rows = json.loads((ROOT / "web/public/data/fulltext/spravodaj_sss/2007.json").read_text())
+    for article_id in (2352, 2353):
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(overrides[article_id]["text"]), 3200, 350)
+        ]
+        assert all(incident["id"] != article_id for incident in queue["incidents"])

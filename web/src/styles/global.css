@@ -97,6 +97,72 @@ html[data-theme="dark"] {
   --sss-font-display: Georgia, "Times New Roman", serif;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   WARM THEME  — "Jaskynná zem"  (tretia téma, podľa UI/UX auditu)
+   Farebná hierarchia namiesto jedného agresívneho akcentu:
+     Tehlová  #B5382F  →  iba primárne CTA a kritické indikátory
+     Hlina    #6E4A3D  →  autori, klikateľné tagy, nadpisy sekcií
+     Piesok   #C49B54  →  mapy badge, dekoratívne linky
+     Bridlica #5A504C  →  sekundárny text, meta údaje
+     Uhlie    #2C1F1B  →  hlavný text, nadpisy článkov
+═══════════════════════════════════════════════════════════ */
+html[data-theme="warm"] {
+  color-scheme: light;
+  /* Pozadie — jemne teplá vapnová biela */
+  --sss-gainsboro: 245 241 235;
+  /* Sekundárny text (bridlica) */
+  --sss-gray: 145 135 128;
+  /* Border / oddeľovač (prašná) */
+  --sss-darkgray: 224 218 210;
+  /* Primárny text (uhlie) */
+  --sss-black: 44 31 27;
+  /* Sekundárny text (bridlica) */
+  --sss-dimgray: 92 82 76;
+  /* Stlmený text (šedá skala) */
+  --sss-lightslategray: 145 135 128;
+  /* Interaktívne linky, autori, nadpisy sekcií (hlina) */
+  --sss-dimgray-earth: 125 79 60;
+  /* Sekundárny popisný text */
+  --sss-dimgray-blue: 92 82 76;
+  /* Primárny text — rovnaký ako black */
+  --sss-black-brown: 44 31 27;
+  /* Primárny akcentový — hlina/earth brown namiesto červenej! */
+  --sss-firebrick: 90 65 52;
+  /* Sekundárny text vo forme teplej bridlice */
+  --sss-dimgray-warm: 92 82 76;
+  /* Sekundárny akcentový: piesok/zlatý — badge, dekorácia */
+  --sss-peru: 196 155 84;
+  /* Text na plnom akcente (biely) */
+  --sss-on-accent: 255 255 255;
+  /* Hover na primárnom akcente — tmavšia tehlová */
+  --sss-accent-hover: 70 50 38;
+  /* Tiene */
+  --sss-shadow-rgb: 44 31 27;
+  /* Plochy kariet — takmer biela */
+  --sss-card: 255 254 252;
+  /* Povrchová vrstva — opuka */
+  --sss-surface: 239 236 231;
+  /* Stlmená plocha — íl */
+  --sss-surface-muted: 229 225 218;
+  --sss-radius-sm: 0.25rem;
+  --sss-radius-md: 0.5rem;
+  --sss-radius-lg: 0.75rem;
+  --sss-radius-xl: 1rem;
+  --sss-radius-full: 9999px;
+  --sss-panel-shadow:
+    0 0 0 1px rgb(var(--sss-shadow-rgb) / 0.05),
+    0 10px 28px -22px rgb(var(--sss-shadow-rgb) / 0.28);
+  --sss-card-shadow:
+    0 0 0 1px rgb(var(--sss-shadow-rgb) / 0.06),
+    0 1px 2px -1px rgb(var(--sss-shadow-rgb) / 0.07),
+    0 8px 18px -16px rgb(var(--sss-shadow-rgb) / 0.18);
+  --sss-card-shadow-hover:
+    0 0 0 1px rgb(var(--sss-firebrick) / 0.22),
+    0 2px 4px -2px rgb(var(--sss-shadow-rgb) / 0.1),
+    0 14px 26px -20px rgb(var(--sss-shadow-rgb) / 0.24);
+  --sss-font-display: Georgia, "Times New Roman", serif;
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -113,6 +179,14 @@ html[data-theme="dark"] body {
   background:
     radial-gradient(1200px 700px at 12% -10%, rgb(var(--sss-firebrick) / 0.06), transparent 60%),
     radial-gradient(900px 600px at 110% 110%, rgb(94 200 234 / 0.05), transparent 60%),
+    rgb(var(--sss-gainsboro));
+}
+
+/* Warm téma — jemné teplé osvetlenie z vrchu stránky */
+html[data-theme="warm"] body {
+  background:
+    radial-gradient(900px 600px at 15% -5%, rgb(196 155 84 / 0.08), transparent 55%),
+    radial-gradient(700px 500px at 95% 90%, rgb(181 56 47 / 0.05), transparent 55%),
     rgb(var(--sss-gainsboro));
 }
 
@@ -208,14 +282,205 @@ p {
   color: rgb(var(--sss-on-accent));
 }
 
+/* ── Warm téma: header horný pruh — gradient namiesto jednofarebného ── */
+html[data-theme="warm"] .bibliography-header > div:first-child,
+html[data-theme="warm"] .portal-header > div:first-child,
+html[data-theme="warm"] .article-detail-header.bg-belly-firebrick {
+  background: linear-gradient(90deg,
+    rgb(90 65 52),
+    rgb(110 74 61) 50%,
+    rgb(196 155 84)
+  ) !important;
+}
+
+/* ── Warm téma: nadpisy sekcií — hlina namiesto červenej ── */
+html[data-theme="warm"] .bibliography-section-title,
+html[data-theme="warm"] .article-section-title {
+  color: rgb(var(--sss-dimgray-earth));
+}
+
+/* ── Warm téma: autori — hlina namiesto červenej ── */
+html[data-theme="warm"] .article-result-author,
+html[data-theme="warm"] .bibliography-detail-authors,
+html[data-theme="warm"] .article-detail-authors {
+  color: rgb(var(--sss-dimgray-earth));
+}
+
+/* ── Warm téma: meta riadky (kicker) — bridlica namiesto červenej ── */
+html[data-theme="warm"] .article-result-meta,
+html[data-theme="warm"] .bibliography-meta-line,
+html[data-theme="warm"] .article-detail-kicker {
+  color: rgb(var(--sss-lightslategray));
+}
+
+/* ── Warm téma: štatistické čísla v headeri — uhlie namiesto červenej ── */
+html[data-theme="warm"] #stat-total,
+html[data-theme="warm"] #stat-maps {
+  color: rgb(var(--sss-black));
+}
+
+/* ── Warm téma: čísla jaskýň a rokov v kartách — hlina ── */
+html[data-theme="warm"] .cave-card dl dd {
+  color: rgb(var(--sss-dimgray-earth));
+}
+
+/* ── Warm téma: štatistické čísla portálu (jaskyne) — uhlie ── */
+html[data-theme="warm"] .portal-stat strong {
+  color: rgb(var(--sss-dimgray-earth));
+}
+
+/* ── Warm téma: rok na timeline — piesok namiesto červenej ── */
+html[data-theme="warm"] .cave-timeline-year {
+  color: rgb(var(--sss-peru));
+  border-color: rgb(var(--sss-peru) / 0.45);
+}
+
+/* ── Warm téma: timeline dot — piesok ── */
+html[data-theme="warm"] .cave-timeline-item::before {
+  border-color: rgb(var(--sss-peru));
+}
+
+/* ── Warm téma: aktívna záložka — podčiarkovací pruh namiesto plného pozadia ── */
+html[data-theme="warm"] .bibliography-tabs button[id="tab-detail-btn"],
+html[data-theme="warm"] .bibliography-tabs button[id="tab-analytics-btn"] {
+  background: transparent;
+  color: rgb(var(--sss-dimgray));
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+html[data-theme="warm"] .bibliography-tabs button.bg-belly-firebrick {
+  background: transparent !important;
+  color: rgb(var(--sss-black)) !important;
+  border-bottom: 2px solid rgb(var(--sss-dimgray-earth)) !important;
+}
+
+/* ── Warm téma: označenie aktívnej karty — piesok a okraj namiesto červenej čiary ── */
+html[data-theme="warm"] .article-result-card.is-selected::before {
+  display: none;
+}
+
+html[data-theme="warm"] .article-result-card {
+  border: 1px solid rgb(var(--sss-darkgray));
+  border-radius: var(--sss-radius-md);
+  margin: 0.65rem 0.5rem;
+  padding: 1.15rem 1rem;
+  background: rgb(var(--sss-card));
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+html[data-theme="warm"] .article-result-card:hover {
+  border-color: rgb(var(--sss-peru) / 0.5);
+  background: rgb(var(--sss-surface));
+}
+
+html[data-theme="warm"] .article-result-card.is-selected {
+  border-color: rgb(var(--sss-peru));
+  background: rgb(var(--sss-surface-muted));
+  box-shadow: var(--sss-card-shadow-hover);
+}
+
+/* ── Warm téma: year range slider — piesok fill ── */
+html[data-theme="warm"] .year-range-control::after {
+  background: rgb(var(--sss-peru) / 0.45);
+}
+
+html[data-theme="warm"] .year-range-input::-webkit-slider-thumb {
+  background: rgb(var(--sss-dimgray-earth));
+  box-shadow:
+    0 0 0 1px rgb(var(--sss-dimgray-earth) / 0.32),
+    0 2px 6px rgb(var(--sss-shadow-rgb) / 0.14);
+}
+
+html[data-theme="warm"] .year-range-input::-moz-range-thumb {
+  background: rgb(var(--sss-dimgray-earth));
+}
+
+/* ── Warm téma: review severity high — tehlová ── */
+html[data-theme="warm"] .review-severity-high {
+  background: rgb(181 56 47);
+  color: #fff;
+}
+
+/* ── Warm téma: celkové rozloženie na desktope — celoobrazovkový layout s upravenými pomermi stĺpcov ── */
+@media (min-width: 1024px) {
+  html[data-theme="warm"] .bibliography-main {
+    grid-template-columns: minmax(400px, 35%) minmax(0, 65%) !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  html[data-theme="warm"] .bibliography-main {
+    grid-template-columns: minmax(440px, 32%) minmax(0, 68%) !important;
+  }
+}
+
+/* ── Warm téma: detailný panel — jedenstĺpcový na laptopoch, dvojstĺpcový od xl ── */
+html[data-theme="warm"] #detail-panel {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1280px) {
+  html[data-theme="warm"] #detail-panel {
+    grid-template-columns: 60% 40%;
+  }
+}
+
+@media (min-width: 1536px) {
+  html[data-theme="warm"] #detail-panel {
+    grid-template-columns: 56% 44%;
+  }
+}
+
+html[data-theme="warm"] #detail-panel aside {
+  border-left: 1px solid rgb(var(--sss-darkgray));
+  border-top: 0;
+}
+
+@media (max-width: 1279px) {
+  html[data-theme="warm"] #detail-panel {
+    display: block;
+  }
+
+  html[data-theme="warm"] #detail-panel aside {
+    border-left: 0;
+    border-top: 1px solid rgb(var(--sss-darkgray));
+  }
+}
+
+/* ── Warm téma: register jaskýň a detaily ── */
+html[data-theme="warm"] .cave-card {
+  border: 1px solid rgb(var(--sss-darkgray));
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+html[data-theme="warm"] .cave-card:hover {
+  border-color: rgb(var(--sss-peru) / 0.5);
+  box-shadow: var(--sss-card-shadow-hover);
+  transform: translateY(-1px);
+}
+
+
+
 html[data-theme="dark"] footer.bg-belly-black {
   background: rgb(var(--sss-surface) / 0.88);
   color: rgb(var(--sss-lightslategray));
   border-color: rgb(var(--sss-darkgray));
 }
 
+html[data-theme="warm"] footer.bg-belly-black {
+  background: rgb(var(--sss-surface) / 0.92);
+  color: rgb(var(--sss-dimgray));
+  border-color: rgb(var(--sss-darkgray));
+}
+
 html[data-theme="dark"] footer .text-belly-dimgray {
   color: rgb(var(--sss-lightslategray));
+}
+
+html[data-theme="warm"] footer .text-belly-dimgray {
+  color: rgb(var(--sss-dimgray));
 }
 
 /* Custom Scrollbar */

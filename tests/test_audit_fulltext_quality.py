@@ -43,6 +43,29 @@ def test_audit_uses_curated_text_and_physical_range(tmp_path, monkeypatch):
     assert (loaded["pdf_page_start"], loaded["pdf_page_end"]) == (3, 4)
 
 
+def test_audit_rechecks_stale_diacritic_metrics():
+    record = {
+        "text": "Táto akcia chráni mnoho slovenských jaskýň.",
+        "text_quality": {"words": 999, "bad_diacritic_token_count": 2, "bad_diacritic_token_examples": ["akcia"]},
+    }
+
+    signals = audit.text_signals(record)
+
+    assert signals["words"] != 999
+    assert signals["bad_diacritic_token_count"] == 0
+
+
+def test_single_suspicious_token_is_low_priority():
+    record = {"status": "ok", "text": "Táto akcia chráni mnoho slovenských jaskýn. " * 20}
+
+    _, issues = audit.classify_record(record, default_args(bad_token_threshold=1))
+    diacritic = next(issue for issue in issues if issue["code"] == "residual_bad_diacritic_tokens")
+
+    assert diacritic["severity"] == "low"
+    assert diacritic["value"]["examples"] == ["jaskýn"]
+    assert audit.issue_score([diacritic]) < audit.ISSUE_SCORE["residual_bad_diacritic_tokens"]
+
+
 def test_classify_record_flags_empty_text_as_high_priority():
     record = {"id": 1, "status": "missing_page_range", "text": "", "pages": "1"}
 

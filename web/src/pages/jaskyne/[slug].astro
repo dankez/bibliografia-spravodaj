@@ -41,7 +41,10 @@ const articleReportUrl = (article) => {
 };
 ---
 
-<Layout title={`${cave.name}${cave.area ? ` (${cave.area})` : ''} — časová os článkov`}>
+<Layout
+  title={`${cave.name}${cave.area ? ` (${cave.area})` : ''} — časová os článkov`}
+  description={`Časová os článkov o jaskyni ${cave.name}: ${cave.article_count} prepojených článkov${cave.area ? `; oblasť ${cave.area}` : ''}.`}
+>
   <div class="portal-page min-h-screen text-belly-black">
     <header class="portal-header border-b border-belly-darkgray">
       <div class="h-2 bg-belly-firebrick"></div>

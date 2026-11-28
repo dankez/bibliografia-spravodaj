@@ -21,6 +21,21 @@ def test_queue_uses_bibliography_page_mapping_not_stale_audit_pages():
     assert queue["incidents"][0]["decision_key"] == exporter.decision_key(record, "empty_text")
 
 
+def test_queue_shows_current_bibliography_pages_without_changing_decision_identity():
+    record = {
+        "id": 3995, "pages": "", "status": "missing_page_range", "text_chars": 0, "words": 0,
+        "issues": [{"code": "empty_text", "severity": "high"}],
+    }
+    article = {
+        "id": 3995, "journal_id": "aragonit", "pages": "9-12",
+        "pdf_url": "https://example.test/a.pdf", "pdf_page_start": 11, "pdf_page_offset": 0,
+    }
+    incident = exporter.build_queue({"records": [record]}, articles=[article])["incidents"][0]
+    assert incident["pages"] == "9-12"
+    assert incident["pdf_links"] == [{"page": 11, "url": "https://example.test/a.pdf#page=11"}]
+    assert incident["decision_key"] == exporter.decision_key(record, "empty_text")
+
+
 def test_build_queue_exports_only_active_non_ignored_incidents():
     audit = {
         "summary": {
@@ -138,6 +153,26 @@ def test_build_queue_filters_approved_fulltext_review_decisions():
     assert queue["summary"]["active_incidents"] == 0
     assert queue["summary"]["review_decisions_applied"] == 1
     assert queue["incidents"] == []
+
+
+def test_needs_fix_decision_keeps_incident_active():
+    record = {
+        "id": 387,
+        "status": "ok",
+        "pages": "18",
+        "text_chars": 26,
+        "words": 2,
+        "issues": [{"code": "very_short_text", "severity": "high"}],
+    }
+    key = exporter.decision_key(record, "very_short_text")
+
+    queue = exporter.build_queue(
+        {"records": [record]},
+        {"decisions": [{"decision": "needs_fix", "decision_key": key, "article_id": "387"}]},
+    )
+
+    assert [incident["decision_key"] for incident in queue["incidents"]] == [key]
+    assert queue["summary"]["review_decisions_applied"] == 0
 
 
 def test_build_summary_omits_incident_payload():

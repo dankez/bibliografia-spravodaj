@@ -102,7 +102,7 @@ def hidden_char_counts(text: str) -> dict[str, int]:
 def text_signals(record: dict[str, Any]) -> dict[str, Any]:
     text = record.get("text") or ""
     pages = page_span(record)
-    metrics = dict(record.get("text_quality") or fulltext.text_quality_metrics(text))
+    metrics = fulltext.text_quality_metrics(text)
     chars = len(text)
     words = int(metrics.get("words") or 0)
     hidden_chars = hidden_char_counts(text)
@@ -179,7 +179,7 @@ def classify_record(record: dict[str, Any], args: argparse.Namespace) -> tuple[d
         add_issue(
             issues,
             "residual_bad_diacritic_tokens",
-            "medium",
+            "low" if bad_count == 1 else "medium",
             ", ".join(signals["bad_diacritic_token_examples"][:8]),
             {"count": bad_count, "examples": signals["bad_diacritic_token_examples"][:8]},
         )
@@ -305,7 +305,12 @@ def duplicate_groups(records: list[dict[str, Any]], min_chars: int) -> list[dict
 
 
 def issue_score(issues: list[dict[str, Any]]) -> int:
-    return sum(ISSUE_SCORE.get(issue["code"], SEVERITY_SCORE.get(issue["severity"], 0)) for issue in issues)
+    return sum(
+        SEVERITY_SCORE["low"]
+        if issue["code"] == "residual_bad_diacritic_tokens" and issue["severity"] == "low"
+        else ISSUE_SCORE.get(issue["code"], SEVERITY_SCORE.get(issue["severity"], 0))
+        for issue in issues
+    )
 
 
 def is_outer_matter_range(record: dict[str, Any], pdf_pages: int | None) -> bool:
@@ -638,7 +643,7 @@ def main() -> int:
     parser.add_argument("--min-words", type=int, default=30)
     parser.add_argument("--min-chars-per-page", type=int, default=600)
     parser.add_argument("--min-words-per-page", type=int, default=80)
-    parser.add_argument("--bad-token-threshold", type=int, default=2)
+    parser.add_argument("--bad-token-threshold", type=int, default=1)
     parser.add_argument("--hyphen-linebreak-threshold", type=int, default=100)
     parser.add_argument("--multispace-threshold", type=int, default=500)
     parser.add_argument("--format-char-threshold", type=int, default=25)

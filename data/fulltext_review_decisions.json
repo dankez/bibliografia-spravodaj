@@ -60,6 +60,75 @@
       "source_version": "v1.0.0-beta.20260630+ba3dbbc",
       "issue_number": "10",
       "reviewed_at": "2026-07-02T06:32:09.588055+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "rejected",
+      "decision_key": "fulltext:4996:residual_bad_diacritic_tokens:8837a31d0dc4ab12",
+      "article_id": "4996",
+      "article_title": "Fauna bezstavovcov jaskýň planiny Galmus (Volovské vrchy)",
+      "primary_issue": "residual_bad_diacritic_tokens",
+      "note": "Jediný výskyt Ved je označenie stĺpca v tabuľke, nie slovenské slovo veď."
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:81:very_short_text:512198197d90adee",
+      "article_id": "81",
+      "article_title": "Návštevnosť slovenských jaskýň 1970",
+      "primary_issue": "very_short_text",
+      "recommended_action": "Textová vrstva PDF na strane 41 obsahuje iba 8 znakov; úplný text bez OCR nemožno overiť.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/713.pdf#page=41"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:111:very_short_text:b3efee791beb485d",
+      "article_id": "111",
+      "article_title": "Návštevnosť slovenských jaskýň 1971",
+      "primary_issue": "very_short_text",
+      "recommended_action": "Textová vrstva PDF na strane 42 obsahuje iba číslo strany; úplný text bez OCR nemožno overiť.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/721.pdf#page=42"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:154:very_short_text:e9114454cb139327",
+      "article_id": "154",
+      "article_title": "A nakoniec trochu humoru",
+      "primary_issue": "very_short_text",
+      "recommended_action": "Textová vrstva PDF na stranách 36 až 38 obsahuje iba čísla strán; úplný text bez OCR nemožno overiť.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/733.pdf#page=36"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:209:very_short_text:fa594cecad2489f5",
+      "article_id": "209",
+      "article_title": "A nakoniec aj trochu humoru",
+      "primary_issue": "very_short_text",
+      "recommended_action": "Textová vrstva PDF na strane 41 obsahuje 269 znakov; úplnosť obsahu nemožno bez prepisu z obrázka potvrdiť.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/751.pdf#page=41"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:387:very_short_text:a49624e8f2a6540d",
+      "article_id": "387",
+      "article_title": "Návod k vodovzdornej impregnácii papiera pre vlhké prostredie v jaskyniach",
+      "primary_issue": "very_short_text",
+      "recommended_action": "Článok je na fyzickej strane 19, ale jeho textová vrstva má viaceré chyby; opravený fulltext bez spoľahlivého zdroja nemožno doplniť.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2021/12/Spravodaj_4_1979.pdf#page=19"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:4367:empty_text:5389a6ee31b4313e",
+      "article_id": "4367",
+      "article_title": "Neelus koseli (Collembola) – nový troglobiont slovenských jaskýň",
+      "primary_issue": "empty_text",
+      "recommended_action": "Na evidovaných fyzických stranách 86 až 87 extrakcia textovej vrstvy nevracia text; bez iného spoľahlivého textového zdroja zostáva fulltext nevyplnený.",
+      "pdf_url": "https://www.ssj.sk/sk/user_files/Aragonit16_komplet.pdf#page=86"
     }
   ]
 }
