@@ -2,28 +2,28 @@
   "version": 2,
   "source": "data/research_chunks.jsonl",
   "index_dir": "web/public/data/fulltext",
-  "chunks": 25793,
-  "articles": 5722,
-  "text_chars": 73451709,
-  "bytes": 81346794,
+  "chunks": 26136,
+  "articles": 5754,
+  "text_chars": 74489121,
+  "bytes": 82472429,
   "journals": [
     {
       "journal_id": "aragonit",
-      "chunks": 3951,
-      "articles": 797,
-      "bytes": 12463111
+      "chunks": 4131,
+      "articles": 826,
+      "bytes": 13022022
     },
     {
       "journal_id": "slovensky_kras",
-      "chunks": 11113,
+      "chunks": 11115,
       "articles": 1264,
-      "bytes": 36805900
+      "bytes": 36813812
     },
     {
       "journal_id": "spravodaj_sss",
-      "chunks": 10729,
-      "articles": 3661,
-      "bytes": 32077783
+      "chunks": 10890,
+      "articles": 3664,
+      "bytes": 32636595
     }
   ],
   "shards": [
@@ -33,39 +33,39 @@
       "path": "fulltext/aragonit/1996.json",
       "chunks": 103,
       "articles": 38,
-      "bytes": 298088
+      "bytes": 296367
     },
     {
       "journal_id": "aragonit",
       "year": 1997,
       "path": "fulltext/aragonit/1997.json",
-      "chunks": 48,
+      "chunks": 53,
       "articles": 43,
-      "bytes": 74953
+      "bytes": 97110
     },
     {
       "journal_id": "aragonit",
       "year": 1998,
       "path": "fulltext/aragonit/1998.json",
-      "chunks": 116,
+      "chunks": 120,
       "articles": 41,
-      "bytes": 336970
+      "bytes": 346763
     },
     {
       "journal_id": "aragonit",
       "year": 1999,
       "path": "fulltext/aragonit/1999.json",
-      "chunks": 110,
+      "chunks": 112,
       "articles": 43,
-      "bytes": 302301
+      "bytes": 306408
     },
     {
       "journal_id": "aragonit",
       "year": 2000,
       "path": "fulltext/aragonit/2000.json",
-      "chunks": 17,
-      "articles": 2,
-      "bytes": 57920
+      "chunks": 74,
+      "articles": 29,
+      "bytes": 219699
     },
     {
       "journal_id": "aragonit",
@@ -89,7 +89,7 @@
       "path": "fulltext/aragonit/2007.json",
       "chunks": 314,
       "articles": 62,
-      "bytes": 989792
+      "bytes": 989773
     },
     {
       "journal_id": "aragonit",
@@ -103,33 +103,33 @@
       "journal_id": "aragonit",
       "year": 2009,
       "path": "fulltext/aragonit/2009.json",
-      "chunks": 444,
+      "chunks": 447,
       "articles": 62,
-      "bytes": 1469153
+      "bytes": 1475483
     },
     {
       "journal_id": "aragonit",
       "year": 2010,
       "path": "fulltext/aragonit/2010.json",
-      "chunks": 214,
+      "chunks": 217,
       "articles": 52,
-      "bytes": 665688
+      "bytes": 674627
     },
     {
       "journal_id": "aragonit",
       "year": 2011,
       "path": "fulltext/aragonit/2011.json",
-      "chunks": 121,
-      "articles": 23,
-      "bytes": 387346
+      "chunks": 122,
+      "articles": 25,
+      "bytes": 390039
     },
     {
       "journal_id": "aragonit",
       "year": 2012,
       "path": "fulltext/aragonit/2012.json",
-      "chunks": 101,
+      "chunks": 100,
       "articles": 22,
-      "bytes": 308799
+      "bytes": 308172
     },
     {
       "journal_id": "aragonit",
@@ -137,7 +137,7 @@
       "path": "fulltext/aragonit/2013.json",
       "chunks": 145,
       "articles": 25,
-      "bytes": 477117
+      "bytes": 476895
     },
     {
       "journal_id": "aragonit",
@@ -151,9 +151,9 @@
       "journal_id": "aragonit",
       "year": 2015,
       "path": "fulltext/aragonit/2015.json",
-      "chunks": 270,
+      "chunks": 273,
       "articles": 24,
-      "bytes": 907233
+      "bytes": 914817
     },
     {
       "journal_id": "aragonit",
@@ -169,7 +169,7 @@
       "path": "fulltext/aragonit/2017.json",
       "chunks": 138,
       "articles": 16,
-      "bytes": 441142
+      "bytes": 441205
     },
     {
       "journal_id": "aragonit",
@@ -191,9 +191,9 @@
       "journal_id": "aragonit",
       "year": 2020,
       "path": "fulltext/aragonit/2020.json",
-      "chunks": 200,
+      "chunks": 303,
       "articles": 25,
-      "bytes": 643686
+      "bytes": 982262
     },
     {
       "journal_id": "aragonit",
@@ -209,7 +209,7 @@
       "path": "fulltext/aragonit/2022.json",
       "chunks": 187,
       "articles": 32,
-      "bytes": 606508
+      "bytes": 606432
     },
     {
       "journal_id": "aragonit",
@@ -225,7 +225,7 @@
       "path": "fulltext/aragonit/2024.json",
       "chunks": 153,
       "articles": 18,
-      "bytes": 500524
+      "bytes": 500079
     },
     {
       "journal_id": "slovensky_kras",
@@ -233,7 +233,7 @@
       "path": "fulltext/slovensky_kras/1958.json",
       "chunks": 287,
       "articles": 60,
-      "bytes": 906545
+      "bytes": 906239
     },
     {
       "journal_id": "slovensky_kras",
@@ -241,7 +241,7 @@
       "path": "fulltext/slovensky_kras/1960.json",
       "chunks": 133,
       "articles": 36,
-      "bytes": 413932
+      "bytes": 413834
     },
     {
       "journal_id": "slovensky_kras",
@@ -249,7 +249,7 @@
       "path": "fulltext/slovensky_kras/1962.json",
       "chunks": 106,
       "articles": 19,
-      "bytes": 352248
+      "bytes": 352149
     },
     {
       "journal_id": "slovensky_kras",
@@ -265,7 +265,7 @@
       "path": "fulltext/slovensky_kras/1966.json",
       "chunks": 131,
       "articles": 29,
-      "bytes": 417324
+      "bytes": 417153
     },
     {
       "journal_id": "slovensky_kras",
@@ -281,7 +281,7 @@
       "path": "fulltext/slovensky_kras/1970.json",
       "chunks": 123,
       "articles": 23,
-      "bytes": 396367
+      "bytes": 396376
     },
     {
       "journal_id": "slovensky_kras",
@@ -295,9 +295,9 @@
       "journal_id": "slovensky_kras",
       "year": 1972,
       "path": "fulltext/slovensky_kras/1972.json",
-      "chunks": 136,
+      "chunks": 137,
       "articles": 34,
-      "bytes": 431750
+      "bytes": 434529
     },
     {
       "journal_id": "slovensky_kras",
@@ -311,17 +311,17 @@
       "journal_id": "slovensky_kras",
       "year": 1974,
       "path": "fulltext/slovensky_kras/1974.json",
-      "chunks": 204,
+      "chunks": 203,
       "articles": 17,
-      "bytes": 690625
+      "bytes": 689868
     },
     {
       "journal_id": "slovensky_kras",
       "year": 1975,
       "path": "fulltext/slovensky_kras/1975.json",
-      "chunks": 216,
+      "chunks": 217,
       "articles": 21,
-      "bytes": 721461
+      "bytes": 724045
     },
     {
       "journal_id": "slovensky_kras",
@@ -337,7 +337,7 @@
       "path": "fulltext/slovensky_kras/1977.json",
       "chunks": 161,
       "articles": 17,
-      "bytes": 537496
+      "bytes": 537367
     },
     {
       "journal_id": "slovensky_kras",
@@ -345,7 +345,7 @@
       "path": "fulltext/slovensky_kras/1978.json",
       "chunks": 171,
       "articles": 20,
-      "bytes": 568546
+      "bytes": 568453
     },
     {
       "journal_id": "slovensky_kras",
@@ -417,7 +417,7 @@
       "path": "fulltext/slovensky_kras/1987.json",
       "chunks": 198,
       "articles": 24,
-      "bytes": 658915
+      "bytes": 658948
     },
     {
       "journal_id": "slovensky_kras",
@@ -425,7 +425,7 @@
       "path": "fulltext/slovensky_kras/1988.json",
       "chunks": 155,
       "articles": 16,
-      "bytes": 522771
+      "bytes": 522807
     },
     {
       "journal_id": "slovensky_kras",
@@ -433,7 +433,7 @@
       "path": "fulltext/slovensky_kras/1989.json",
       "chunks": 159,
       "articles": 19,
-      "bytes": 520455
+      "bytes": 520490
     },
     {
       "journal_id": "slovensky_kras",
@@ -441,7 +441,7 @@
       "path": "fulltext/slovensky_kras/1990.json",
       "chunks": 153,
       "articles": 15,
-      "bytes": 511159
+      "bytes": 511212
     },
     {
       "journal_id": "slovensky_kras",
@@ -457,7 +457,7 @@
       "path": "fulltext/slovensky_kras/1992.json",
       "chunks": 168,
       "articles": 22,
-      "bytes": 560512
+      "bytes": 560511
     },
     {
       "journal_id": "slovensky_kras",
@@ -465,7 +465,7 @@
       "path": "fulltext/slovensky_kras/1993.json",
       "chunks": 151,
       "articles": 24,
-      "bytes": 489738
+      "bytes": 489757
     },
     {
       "journal_id": "slovensky_kras",
@@ -511,9 +511,9 @@
       "journal_id": "slovensky_kras",
       "year": 2000,
       "path": "fulltext/slovensky_kras/2000.json",
-      "chunks": 175,
+      "chunks": 176,
       "articles": 13,
-      "bytes": 585702
+      "bytes": 589964
     },
     {
       "journal_id": "slovensky_kras",
@@ -569,7 +569,7 @@
       "path": "fulltext/slovensky_kras/2007.json",
       "chunks": 232,
       "articles": 19,
-      "bytes": 778931
+      "bytes": 778488
     },
     {
       "journal_id": "slovensky_kras",
@@ -577,7 +577,7 @@
       "path": "fulltext/slovensky_kras/2008.json",
       "chunks": 656,
       "articles": 67,
-      "bytes": 2166821
+      "bytes": 2166853
     },
     {
       "journal_id": "slovensky_kras",
@@ -601,7 +601,7 @@
       "path": "fulltext/slovensky_kras/2011.json",
       "chunks": 167,
       "articles": 16,
-      "bytes": 550006
+      "bytes": 550080
     },
     {
       "journal_id": "slovensky_kras",
@@ -625,7 +625,7 @@
       "path": "fulltext/slovensky_kras/2014.json",
       "chunks": 186,
       "articles": 21,
-      "bytes": 612574
+      "bytes": 612565
     },
     {
       "journal_id": "slovensky_kras",
@@ -697,7 +697,7 @@
       "path": "fulltext/slovensky_kras/2023.json",
       "chunks": 189,
       "articles": 14,
-      "bytes": 635981
+      "bytes": 636083
     },
     {
       "journal_id": "spravodaj_sss",
@@ -705,7 +705,7 @@
       "path": "fulltext/spravodaj_sss/1970.json",
       "chunks": 71,
       "articles": 55,
-      "bytes": 149969
+      "bytes": 149949
     },
     {
       "journal_id": "spravodaj_sss",
@@ -713,7 +713,7 @@
       "path": "fulltext/spravodaj_sss/1971.json",
       "chunks": 83,
       "articles": 45,
-      "bytes": 227496
+      "bytes": 228036
     },
     {
       "journal_id": "spravodaj_sss",
@@ -721,7 +721,7 @@
       "path": "fulltext/spravodaj_sss/1972.json",
       "chunks": 68,
       "articles": 32,
-      "bytes": 198181
+      "bytes": 198727
     },
     {
       "journal_id": "spravodaj_sss",
@@ -729,7 +729,7 @@
       "path": "fulltext/spravodaj_sss/1973.json",
       "chunks": 83,
       "articles": 35,
-      "bytes": 240621
+      "bytes": 240815
     },
     {
       "journal_id": "spravodaj_sss",
@@ -737,7 +737,7 @@
       "path": "fulltext/spravodaj_sss/1974.json",
       "chunks": 91,
       "articles": 36,
-      "bytes": 256338
+      "bytes": 256412
     },
     {
       "journal_id": "spravodaj_sss",
@@ -769,7 +769,7 @@
       "path": "fulltext/spravodaj_sss/1978.json",
       "chunks": 91,
       "articles": 31,
-      "bytes": 273005
+      "bytes": 274219
     },
     {
       "journal_id": "spravodaj_sss",
@@ -777,15 +777,15 @@
       "path": "fulltext/spravodaj_sss/1979.json",
       "chunks": 160,
       "articles": 53,
-      "bytes": 486973
+      "bytes": 489126
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 1980,
       "path": "fulltext/spravodaj_sss/1980.json",
-      "chunks": 98,
+      "chunks": 97,
       "articles": 39,
-      "bytes": 278068
+      "bytes": 274713
     },
     {
       "journal_id": "spravodaj_sss",
@@ -799,9 +799,9 @@
       "journal_id": "spravodaj_sss",
       "year": 1983,
       "path": "fulltext/spravodaj_sss/1983.json",
-      "chunks": 254,
-      "articles": 82,
-      "bytes": 761116
+      "chunks": 256,
+      "articles": 83,
+      "bytes": 766602
     },
     {
       "journal_id": "spravodaj_sss",
@@ -809,7 +809,7 @@
       "path": "fulltext/spravodaj_sss/1984.json",
       "chunks": 204,
       "articles": 68,
-      "bytes": 608933
+      "bytes": 608918
     },
     {
       "journal_id": "spravodaj_sss",
@@ -841,7 +841,7 @@
       "path": "fulltext/spravodaj_sss/1988.json",
       "chunks": 83,
       "articles": 25,
-      "bytes": 248978
+      "bytes": 248835
     },
     {
       "journal_id": "spravodaj_sss",
@@ -871,9 +871,9 @@
       "journal_id": "spravodaj_sss",
       "year": 1992,
       "path": "fulltext/spravodaj_sss/1992.json",
-      "chunks": 91,
+      "chunks": 90,
       "articles": 43,
-      "bytes": 256636
+      "bytes": 253454
     },
     {
       "journal_id": "spravodaj_sss",
@@ -881,7 +881,7 @@
       "path": "fulltext/spravodaj_sss/1993.json",
       "chunks": 135,
       "articles": 58,
-      "bytes": 374248
+      "bytes": 374190
     },
     {
       "journal_id": "spravodaj_sss",
@@ -889,7 +889,7 @@
       "path": "fulltext/spravodaj_sss/1994.json",
       "chunks": 160,
       "articles": 56,
-      "bytes": 464787
+      "bytes": 464554
     },
     {
       "journal_id": "spravodaj_sss",
@@ -897,7 +897,7 @@
       "path": "fulltext/spravodaj_sss/1995.json",
       "chunks": 174,
       "articles": 58,
-      "bytes": 522464
+      "bytes": 522454
     },
     {
       "journal_id": "spravodaj_sss",
@@ -905,7 +905,7 @@
       "path": "fulltext/spravodaj_sss/1996.json",
       "chunks": 200,
       "articles": 75,
-      "bytes": 596848
+      "bytes": 596827
     },
     {
       "journal_id": "spravodaj_sss",
@@ -913,15 +913,15 @@
       "path": "fulltext/spravodaj_sss/1997.json",
       "chunks": 214,
       "articles": 84,
-      "bytes": 601612
+      "bytes": 601589
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 1998,
       "path": "fulltext/spravodaj_sss/1998.json",
-      "chunks": 251,
+      "chunks": 252,
       "articles": 79,
-      "bytes": 750650
+      "bytes": 752522
     },
     {
       "journal_id": "spravodaj_sss",
@@ -935,9 +935,9 @@
       "journal_id": "spravodaj_sss",
       "year": 2000,
       "path": "fulltext/spravodaj_sss/2000.json",
-      "chunks": 426,
+      "chunks": 425,
       "articles": 149,
-      "bytes": 1249806
+      "bytes": 1246213
     },
     {
       "journal_id": "spravodaj_sss",
@@ -945,23 +945,23 @@
       "path": "fulltext/spravodaj_sss/2001.json",
       "chunks": 286,
       "articles": 107,
-      "bytes": 826650
+      "bytes": 826284
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2002,
       "path": "fulltext/spravodaj_sss/2002.json",
-      "chunks": 296,
-      "articles": 100,
-      "bytes": 901421
+      "chunks": 297,
+      "articles": 101,
+      "bytes": 902691
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2003,
       "path": "fulltext/spravodaj_sss/2003.json",
-      "chunks": 337,
-      "articles": 126,
-      "bytes": 971497
+      "chunks": 479,
+      "articles": 127,
+      "bytes": 1473008
     },
     {
       "journal_id": "spravodaj_sss",
@@ -969,7 +969,7 @@
       "path": "fulltext/spravodaj_sss/2004.json",
       "chunks": 373,
       "articles": 108,
-      "bytes": 1145983
+      "bytes": 1146853
     },
     {
       "journal_id": "spravodaj_sss",
@@ -983,9 +983,9 @@
       "journal_id": "spravodaj_sss",
       "year": 2006,
       "path": "fulltext/spravodaj_sss/2006.json",
-      "chunks": 342,
+      "chunks": 341,
       "articles": 110,
-      "bytes": 1027348
+      "bytes": 1026802
     },
     {
       "journal_id": "spravodaj_sss",
@@ -1007,9 +1007,9 @@
       "journal_id": "spravodaj_sss",
       "year": 2009,
       "path": "fulltext/spravodaj_sss/2009.json",
-      "chunks": 310,
+      "chunks": 309,
       "articles": 62,
-      "bytes": 982087
+      "bytes": 978465
     },
     {
       "journal_id": "spravodaj_sss",
@@ -1017,23 +1017,23 @@
       "path": "fulltext/spravodaj_sss/2010.json",
       "chunks": 157,
       "articles": 67,
-      "bytes": 447491
+      "bytes": 447448
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2011,
       "path": "fulltext/spravodaj_sss/2011.json",
-      "chunks": 178,
+      "chunks": 182,
       "articles": 54,
-      "bytes": 532416
+      "bytes": 544491
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2012,
       "path": "fulltext/spravodaj_sss/2012.json",
-      "chunks": 151,
+      "chunks": 152,
       "articles": 60,
-      "bytes": 441821
+      "bytes": 447513
     },
     {
       "journal_id": "spravodaj_sss",
@@ -1063,9 +1063,9 @@
       "journal_id": "spravodaj_sss",
       "year": 2016,
       "path": "fulltext/spravodaj_sss/2016.json",
-      "chunks": 191,
+      "chunks": 192,
       "articles": 52,
-      "bytes": 578930
+      "bytes": 580430
     },
     {
       "journal_id": "spravodaj_sss",
@@ -1095,25 +1095,25 @@
       "journal_id": "spravodaj_sss",
       "year": 2020,
       "path": "fulltext/spravodaj_sss/2020.json",
-      "chunks": 266,
+      "chunks": 276,
       "articles": 60,
-      "bytes": 841212
+      "bytes": 873225
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2021,
       "path": "fulltext/spravodaj_sss/2021.json",
-      "chunks": 296,
+      "chunks": 297,
       "articles": 118,
-      "bytes": 867305
+      "bytes": 870463
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2022,
       "path": "fulltext/spravodaj_sss/2022.json",
-      "chunks": 267,
+      "chunks": 269,
       "articles": 88,
-      "bytes": 797473
+      "bytes": 803276
     },
     {
       "journal_id": "spravodaj_sss",
@@ -1121,23 +1121,23 @@
       "path": "fulltext/spravodaj_sss/2023.json",
       "chunks": 236,
       "articles": 70,
-      "bytes": 930157
+      "bytes": 928628
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2024,
       "path": "fulltext/spravodaj_sss/2024.json",
-      "chunks": 205,
+      "chunks": 208,
       "articles": 52,
-      "bytes": 634700
+      "bytes": 640738
     },
     {
       "journal_id": "spravodaj_sss",
       "year": 2025,
       "path": "fulltext/spravodaj_sss/2025.json",
-      "chunks": 217,
+      "chunks": 215,
       "articles": 114,
-      "bytes": 588012
+      "bytes": 581574
     },
     {
       "journal_id": "spravodaj_sss",

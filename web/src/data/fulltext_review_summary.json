@@ -1,26 +1,25 @@
 {
-  "generated_at": "2026-11-28T11:50:05.502937+00:00",
-  "source_generated_at": "2026-11-28T11:50:02.778165+00:00",
+  "generated_at": "2026-12-04T10:28:17.505287+00:00",
+  "source_generated_at": null,
   "summary": {
-    "active_incidents": 668,
-    "high": 59,
-    "medium": 164,
-    "low": 445,
+    "active_incidents": 416,
+    "high": 18,
+    "medium": 77,
+    "low": 321,
     "first_year": 1958,
     "last_year": 2025,
     "ignored_outer_matter": 53,
-    "records_without_text": 52,
+    "records_without_text": 20,
     "duplicate_article_ids": 0,
     "auto_fixable_records_excluded": 0,
-    "review_decisions_applied": 3,
+    "review_decisions_applied": 72,
     "issue_counts": {
-      "residual_bad_diacritic_tokens": 549,
-      "replacement_characters": 15,
-      "private_use_characters": 47,
-      "very_short_text": 14,
-      "low_text_density": 22,
-      "empty_text": 45,
-      "other_hidden_characters": 1
+      "residual_bad_diacritic_tokens": 385,
+      "replacement_characters": 6,
+      "private_use_characters": 9,
+      "very_short_text": 4,
+      "low_text_density": 8,
+      "empty_text": 14
     }
   },
   "issue_labels": {

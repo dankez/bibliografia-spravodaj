@@ -56531,7 +56531,7 @@
       "Stibrányi, G."
     ],
     "title": "Speleofórum 1983",
-    "pages": "",
+    "pages": "36",
     "extras": [],
     "year": 1983,
     "volume": "XIV.",
@@ -56612,7 +56612,9 @@
     "has_map_plan": false,
     "map_plan_score": 0.0,
     "map_plan_pages": [],
-    "cover_url": "/covers/spravodaj_sss/1983_1_5c90a31add.webp"
+    "cover_url": "/covers/spravodaj_sss/1983_1_5c90a31add.webp",
+    "pdf_page_start": 38,
+    "pdf_page_end": 38
   },
   {
     "id": 567,
@@ -188751,9 +188753,9 @@
     "extras": [],
     "year": 2002,
     "volume": "XXXIII.",
-    "issue": "4",
+    "issue": "1",
     "abstract": "Báseň na vnútornej strane obálky",
-    "pdf_url": "https://sss.sk/wp-content/uploads/2022/01/Spravodaj_SSS_2002_4.pdf",
+    "pdf_url": "https://sss.sk/wp-content/uploads/2022/01/Spravodaj_SSS_2002_1.pdf",
     "caves": [],
     "tags": [
       "Speleológia"
@@ -188828,7 +188830,10 @@
     "has_map_plan": false,
     "map_plan_score": 0.0,
     "map_plan_pages": [],
-    "cover_url": "/covers/spravodaj_sss/2002_4_ba110d0a3b.webp"
+    "cover_url": "/covers/spravodaj_sss/2002_1_8084e81e0a.webp",
+    "pdf_page_start": 2,
+    "pdf_page_end": 2,
+    "pdf_page_offset": 0
   },
   {
     "id": 1783,
@@ -202400,7 +202405,7 @@
       "Vlček, L."
     ],
     "title": "Expedícia Roraima 2003, Venezuela. Ako bola objavená 4. najdlhšia jaskyňa sveta v kvarcitoch Kryštálové oči (Cueva Ojos de Cristal), 191 s., issn 1335-5023",
-    "pages": "",
+    "pages": "1-194",
     "extras": [],
     "year": 2003,
     "volume": "XXXIV.",
@@ -202416,8 +202421,8 @@
     ],
     "groups": [],
     "wikidata": [],
-    "pdf_page_start": null,
-    "pdf_page_end": null,
+    "pdf_page_start": 1,
+    "pdf_page_end": 194,
     "detected_features": {
       "photo": {
         "present": false,
@@ -227381,7 +227386,7 @@
     "volume": "XXXVI.",
     "issue": "3 (mimoriadne číslo)",
     "abstract": "Stratený svet Guayanskej vysočiny, úvod do geografie, stav speleologického prieskumu tepuy, Cueva Charles Brewer, opis jaskyne, klimatické pomery, morfológia, výplň jaskyne, speleotémy, opálové biospeleotémy jaskyne, náčrt genézy jaskyne a perspektívy jej pokračovania, fauna y flora de la cueva, fauna a flóra jaskyne, logistika, la logistica y algunos otros datos interesantes, predexpedičné prípravy a komunikácia, speleologický prieskum 28. 5. – 2. 6. 2004, vysunutý bivak, mapovanie, fotodokumentácia, materiálne zabezpečenie, základný tábor, stravovanie, nebezpečenstvá, osobitosti a zvláštne fenomény jaskyne, fyziologické vnímanie expedície, príroda masívu Chimantá, história výskumov, geologická stavba tepuy, klíma masívu Chimantá, flóra masívu Chimantá, fauna tepuana, breve informe sobre la herpetofauna hallada en la Cueva Charles Brewer, tepuy či tepui, o autoroch publikácie",
-    "pdf_url": "https://sss.sk/wp-content/uploads/2022/02/Spravodaj-2005-3.pdf",
+    "pdf_url": "",
     "caves": [],
     "tags": [
       "Biospeleológia 🦇",
@@ -227465,7 +227470,7 @@
     "has_map_plan": false,
     "map_plan_score": 0.52,
     "map_plan_pages": [],
-    "cover_url": "/covers/spravodaj_sss/2005_3-mimoriadne-cislo_0ed4f564b3.webp"
+    "cover_url": ""
   },
   {
     "id": 2128,
@@ -421381,7 +421386,7 @@
       "Mičuch, D."
     ],
     "title": "Študijná cesta - Francúzsko 1996",
-    "pages": "26",
+    "pages": "26-27",
     "extras": [],
     "year": 1997,
     "volume": "2",
@@ -421398,8 +421403,8 @@
     "source_manifest_item": "2",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:34:23.075254+00:00",
-    "pdf_page_start": 4,
-    "pdf_page_end": 4,
+    "pdf_page_start": 28,
+    "pdf_page_end": 29,
     "pdf_page_offset": 0,
     "caves": [],
     "caves_verified": false,
@@ -471798,8 +471803,8 @@
     "source_manifest_item": "16",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:57:08.408943+00:00",
-    "pdf_page_start": 72,
-    "pdf_page_end": 79,
+    "pdf_page_start": 5,
+    "pdf_page_end": 13,
     "pdf_page_offset": 0,
     "caves": [
       "Domica"
@@ -471905,8 +471910,8 @@
     "source_manifest_item": "16",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:57:08.408943+00:00",
-    "pdf_page_start": 80,
-    "pdf_page_end": 85,
+    "pdf_page_start": 13,
+    "pdf_page_end": 18,
     "pdf_page_offset": 0,
     "caves": [],
     "caves_verified": false,
@@ -472010,8 +472015,8 @@
     "source_manifest_item": "16",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:57:08.408943+00:00",
-    "pdf_page_start": 86,
-    "pdf_page_end": 87,
+    "pdf_page_start": 19,
+    "pdf_page_end": 21,
     "pdf_page_offset": 0,
     "caves": [],
     "caves_verified": false,
@@ -472114,8 +472119,8 @@
     "source_manifest_item": "16",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:57:08.408943+00:00",
-    "pdf_page_start": 88,
-    "pdf_page_end": 88,
+    "pdf_page_start": 21,
+    "pdf_page_end": 28,
     "pdf_page_offset": 0,
     "caves": [
       "Alabastrová jaskyňa"
@@ -515376,7 +515381,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -515384,8 +515389,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 5,
-    "pdf_page_end": 5,
+    "pdf_page_start": 4,
+    "pdf_page_end": 4,
     "pdf_page_offset": 0,
     "caves": [],
     "caves_verified": false,
@@ -515481,7 +515486,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -515489,8 +515494,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 6,
-    "pdf_page_end": 25,
+    "pdf_page_start": 5,
+    "pdf_page_end": 24,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -515587,7 +515592,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -515595,8 +515600,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 26,
-    "pdf_page_end": 55,
+    "pdf_page_start": 25,
+    "pdf_page_end": 54,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -515693,7 +515698,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -515701,8 +515706,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 56,
-    "pdf_page_end": 61,
+    "pdf_page_start": 55,
+    "pdf_page_end": 60,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -515800,7 +515805,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -515808,8 +515813,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 62,
-    "pdf_page_end": 67,
+    "pdf_page_start": 61,
+    "pdf_page_end": 66,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -515906,7 +515911,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -515914,8 +515919,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 68,
-    "pdf_page_end": 81,
+    "pdf_page_start": 67,
+    "pdf_page_end": 80,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -516013,7 +516018,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -516021,8 +516026,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 82,
-    "pdf_page_end": 87,
+    "pdf_page_start": 81,
+    "pdf_page_end": 86,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -516119,7 +516124,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -516127,8 +516132,8 @@
     "source_manifest_item": "46_2008_suppl-1",
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_page_start": 88,
-    "pdf_page_end": 97,
+    "pdf_page_start": 87,
+    "pdf_page_end": 96,
     "pdf_page_offset": 0,
     "caves": [
       "Brestovská jaskyňa"
@@ -516228,7 +516233,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -516334,7 +516339,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
@@ -516446,7 +516451,7 @@
     "abstract_source": "toc_ai",
     "abstract_generated_by": "gpt-5.5",
     "abstract_generated_at": "2026-06-19T19:37:55.173759+00:00",
-    "pdf_url": "http://archiv.smopaj.sk/data/_uploaded/media/public/Slovensky_kras/46_2008_supl_1.pdf",
+    "pdf_url": "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf",
     "journal_id": "slovensky_kras",
     "journal_title": "Slovenský kras",
     "journal_short_title": "Slovenský kras",
