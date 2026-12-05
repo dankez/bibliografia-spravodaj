@@ -85,6 +85,7 @@ data/ai_map_detection/*_latest*.json
 data/ai_map_detection/*_latest*.jsonl
 data/ai_map_detection/model_benchmark_*
 data/author_signature_repairs/
+data/ocr_work/
 data/pdf_page_maps/
 data/exports/*.sqlite
 reports/fulltext_quality_audit.json

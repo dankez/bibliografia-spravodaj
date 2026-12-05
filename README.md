@@ -15,6 +15,8 @@ Projekt je určený pre:
 
 Po prečítaní tohto README by mal správca vedieť spustiť web, obnoviť exporty, rebuildnúť research databázu, pochopiť mapovú detekciu a správne pracovať s odkazmi na PDF strany.
 
+Pre pokračovanie opráv na inom počítači pozri [odovzdanie OCR a Kontroly](docs/ODOVZDANIE_OCR.md). Obsahuje aktuálny snapshot, obnovu dát a bezpečnostné obmedzenia; nižšie uvedené všeobecné rebuild príkazy nenahrádzajú tento postup.
+
 ## Stav verzie 1.0
 
 Aktuálny dataset obsahuje:
@@ -293,7 +295,7 @@ Výstupy:
 - HTML pre prehliadač,
 - PDF pre tlač a zdieľanie.
 
-Wrapper vytvorí kombinovaný export pre všetky spracované časopisy aj samostatné exporty pre `Spravodaj SSS`, `Aragonit` a `Slovenský kras`. Rovnaké delenie platí pre HTML, Markdown, PDF aj SQLite export. Samostatný export každého časopisu čísluje články od `1`. Kombinovaný export má v zozname článkov samostatné sekcie podľa časopisov v poradí `Spravodaj SSS`, `Aragonit`, `Slovenský kras`; číslovanie v ňom pokračuje naprieč sekciami, aby registre odkazovali na jednoznačné čísla. Staré názvy `spravodaj_sss_danko.*` a `spravodaj_sss.sqlite` zostávajú ako kompatibilné aliasy na kombinovaný export.
+Wrapper vytvorí kombinovaný export pre všetky spracované časopisy aj samostatné exporty pre `Spravodaj SSS`, `Aragonit` a `Slovenský kras`. Rovnaké delenie platí pre HTML, Markdown, PDF aj SQLite export. Samostatný export každého časopisu čísluje články od `1`. Kombinovaný export má v zozname článkov samostatné sekcie podľa časopisov v poradí `Spravodaj SSS`, `Slovenský kras`, `Aragonit`; číslovanie v ňom pokračuje naprieč sekciami, aby registre odkazovali na jednoznačné čísla. Staré názvy `spravodaj_sss_danko.*` a `spravodaj_sss.sqlite` zostávajú ako kompatibilné aliasy exportu časopisu Spravodaj SSS.
 
 ## SQLite export
 
@@ -305,7 +307,7 @@ Generovanie všetkých verejných SQLite databáz:
 python3 scripts/generate_public_exports.py
 ```
 
-Pracovné súbory `data/exports/*.sqlite` sú rebuildovateľné artefakty. Verejné SQLite súbory v `web/public/exports/` obsahujú kombinovaný export aj exporty po časopisoch; `spravodaj_sss.sqlite` zostáva kompatibilný alias na kombinovaný export. Aktuálna schéma obsahuje tabuľky `articles`, `authors`, `article_authors`, `caves`, `article_caves`, `tags`, `article_tags`, `groups`, `article_groups`, `map_plans` a `export_metadata`.
+Pracovné súbory `data/exports/*.sqlite` sú rebuildovateľné artefakty. Verejné SQLite súbory v `web/public/exports/` obsahujú kombinovaný export aj exporty po časopisoch; `spravodaj_sss.sqlite` zostáva kompatibilný alias exportu Spravodaja SSS. Aktuálna schéma obsahuje tabuľky `articles`, `authors`, `article_authors`, `caves`, `article_caves`, `tags`, `article_tags`, `groups`, `article_groups`, `map_plans` a `export_metadata`.
 
 ## Register jaskýň
 

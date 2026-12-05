@@ -22,6 +22,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import unicodedata
 import urllib.parse
 from collections import defaultdict
@@ -82,6 +83,12 @@ def image_data_uri(path: Path, fallback: str) -> str:
 def pdf_link_page(article: dict) -> str:
     page = linked_pdf_page(article)
     return str(page) if page is not None else ""
+
+
+def pdf_link_url(article: dict) -> str:
+    url = article.get("pdf_url") or ""
+    page = pdf_link_page(article)
+    return f"{url}#page={page}" if url and page else url
 
 
 def default_basename(stamp: str) -> str:
@@ -184,7 +191,7 @@ def article_line(article: dict, markdown: bool = False) -> str:
     if markdown:
         pdf_link = ""
         if article.get("pdf_url"):
-            url = f"{article['pdf_url']}#page={pdf_link_page(article)}"
+            url = pdf_link_url(article)
             pdf_link = f" {markdown_pdf_link(url)}"
         lines = [
             f"{markdown_article_anchor(article)}**{article_number(article)}. {title}**",
@@ -620,7 +627,7 @@ def render_maps_and_plans(articles: list[dict], markdown: bool = False) -> str:
         if extras:
             line += f" - {extras}"
         if markdown and article.get("pdf_url"):
-            url = f"{article['pdf_url']}#page={pdf_link_page(article)}"
+            url = pdf_link_url(article)
             line += f" {markdown_pdf_link(url)}"
         lines.append(line)
         authors = authors_label(article.get("authors", []))
@@ -1118,7 +1125,24 @@ def build_pdf_from_html(
 def write_pdf_metadata(pdf_path: Path, title: str = PDF_METADATA_TITLE) -> None:
     exiftool_path = shutil.which("exiftool")
     if not exiftool_path:
-        raise RuntimeError("PDF metadata tool not found on PATH: exiftool")
+        try:
+            import pikepdf
+        except ImportError as exc:
+            raise RuntimeError("PDF metadata requires exiftool or pikepdf") from exc
+        with tempfile.NamedTemporaryFile(dir=pdf_path.parent, suffix=".pdf", delete=False) as handle:
+            temp_path = Path(handle.name)
+        try:
+            with pikepdf.open(pdf_path) as pdf:
+                pdf.docinfo["/Title"] = title
+                pdf.docinfo["/Author"] = PDF_METADATA_AUTHOR
+                pdf.docinfo["/Subject"] = PDF_METADATA_SUBJECT
+                pdf.docinfo["/Keywords"] = PDF_METADATA_KEYWORDS
+                pdf.save(temp_path)
+            temp_path.chmod(pdf_path.stat().st_mode & 0o7777)
+            temp_path.replace(pdf_path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+        return
     command = [
         exiftool_path,
         "-overwrite_original",

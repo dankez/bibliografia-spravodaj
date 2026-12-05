@@ -1,0 +1,138 @@
+{
+  "scope": [63, 154, 395, 2253, 3823, 3885],
+  "result": "Five article texts now match the PDF on reviewed content/order/boundaries; ID 154 remains explicitly partial because some cartoon lettering is unreadable and was reopened for review.",
+  "items": [
+    {
+      "id": 63,
+      "pdf": "1af3f9d47d_711.pdf",
+      "pages": "physical 39-41; printed 38-40",
+      "author": "No author/byline in source",
+      "override_characters": {
+        "before": 0,
+        "after": 2161,
+        "note": "Zero means no prior override; the article already existed in the web shard."
+      },
+      "example": "P aleontologie -> Paleontologie (printed p. 38)",
+      "status": "PDF article and ending checked; no claim of professional copy-editing"
+    },
+    {
+      "id": 154,
+      "pdf": "3696b9820c_733.pdf",
+      "pages": "printed 35-37",
+      "author": "Jozef Švančara credited in caption",
+      "characters": {
+        "previous_shard_text": 10,
+        "new_override_text": 192
+      },
+      "example": "Added readable heading/caption, JANO DUDOVÝ, and “ZAPLATTE POKUTU ZA NESPRÁVNE PARKOVANIE”.",
+      "unreadable": [
+        "Printed p. 35: speech bubbles, shout, and cave labels not safely legible.",
+        "Printed p. 36: suffix/signature after JANO DUDOVÝ not reliably legible.",
+        "Printed p. 37: artist signature not reliably legible."
+      ],
+      "status": "Partial; no text invented",
+      "queue": {
+        "status": "needs_fix",
+        "previous_decision": "rejected",
+        "previous_key": "fulltext:154:very_short_text:e9114454cb139327",
+        "current_key": "fulltext:154:very_short_text:8a45b31486659bc0",
+        "active_issues": ["very_short_text", "low_text_density"]
+      }
+    },
+    {
+      "id": 395,
+      "pdf": "144d59238b_Spravodaj_SSS_1_1980.pdf",
+      "pages": "physical 6-19; decisive printed pp. 5, 6, 17",
+      "author": "Compiled by Ing. Mikuláš Erdős",
+      "override_characters": {
+        "before": 22244,
+        "after": 20990
+      },
+      "examples": [
+        "“Správu kontr6lnej a rev[znej komisie” -> “Správu kontrolnej a revíznej komisie” (printed p. 5).",
+        "“v týchto hlavn9ch sme roch” -> “v týchto hlavných smeroch” (printed p. 6).",
+        "“c l uskutočni( v9menu člensk9ch preukazov” -> “c) uskutočniť výmenu členských preukazov” (printed p. 17).",
+        "“špec ializova nej” -> “špecializovanej” and “krasových územíach” -> “krasových územiach” (printed pp. 6 and 9; source text checked against the PDF)."
+      ],
+      "status": "Full article boundaries/pages checked; these confirmed OCR errors corrected. Historical wording retained; no professional copy-edit claimed."
+    },
+    {
+      "id": 2253,
+      "pdf": "ec3b2bf108_Spravodaj-2006-4.pdf",
+      "pages": "physical 24-28; printed 23-27",
+      "author": "Ján Ducár",
+      "override_characters": {
+        "before": 23096,
+        "after": 22884
+      },
+      "example": "Removed the printed-p. 23 cross-column splice that joined “…vyvieračky)” to “Ďalšou prácou publikovanou…”; restored column/paragraph order and “pozornosť” instead of “pozor nosť”.",
+      "status": "All article pages, tables, conclusion, references, and ending checked against PDF."
+    },
+    {
+      "id": 3823,
+      "pdf": "0d226907b7_Aragon_29_1_web1.pdf",
+      "pages": "physical 14-24; decisive printed p. 20; ending printed p. 22",
+      "author": "Dagmar Haviarová",
+      "override_characters": {
+        "before": 59087,
+        "after": 57537
+      },
+      "example": "Separated the mixed “Pri mikrobiologických ukazovateľoch…” paragraph from the distinct SK200280FK/fyzikálno-chemické comparison passages in printed-p. 20 column order.",
+      "status": "Article order, title/byline, and ending checked; printed p. 23 begins a different article."
+    },
+    {
+      "id": 3885,
+      "pdf": "9247d89f6c_Aragonit2_komplet.pdf",
+      "pages": "physical 28-29; printed 26-27",
+      "author": "Dušan Mičuch",
+      "override_characters": {
+        "before": 7055,
+        "after": 7019
+      },
+      "metadata": {
+        "pages": "26-27",
+        "pdf_page_start": 28,
+        "pdf_page_end": 29,
+        "pdf_page_offset": 0
+      },
+      "example": "“Aven Crotte de 0arza/” -> “Aven Grotte de Marzal”; corrected the article start/range and restored the photo caption in sequence.",
+      "status": "Article boundaries, author, cave name, caption, and pagination checked; no professional copy-edit claimed."
+    }
+  ],
+  "integrity": {
+    "changed_shards": [
+      "aragonit/1997.json",
+      "aragonit/2024.json",
+      "spravodaj_sss/1971.json",
+      "spravodaj_sss/1973.json",
+      "spravodaj_sss/1980.json",
+      "spravodaj_sss/2006.json"
+    ],
+    "shards_total": 140,
+    "all_non_target_shard_records_unchanged": true,
+    "override_to_web_chunks_match": true,
+    "manifest": {
+      "chunks": 26136,
+      "articles": 5754,
+      "text_chars": 74489121,
+      "bytes": 82472429
+    },
+    "queue_incidents": 416,
+    "all_415_unrelated_queue_incidents_preserved": true,
+    "id154_decision_reopened": true,
+    "summary_matches_mixed_queue": true,
+    "research_chunks_sha256": "5c4765e1c2e8dad306950db8d487e1832d2337be951939676689ab907cd00aff",
+    "code_tests_commits_deploys": "No production code/tests, commits, or deploys were made for these data repairs."
+  },
+  "tests": {
+    "command_scope": "Targeted fulltext-quality audit, review-queue, and web-index tests (excluding stale full-index fixture assertions).",
+    "passed": 21,
+    "failed": 0,
+    "cpu_quota": "60%"
+  },
+  "operational_counts": {
+    "resolved": "249/665 after reopening ID 154; the six repairs are not additional resolved items",
+    "active_queue_incidents": 416
+  },
+  "recommendation": "Treat the six entries as targeted quality repairs, not six additional resolved queue items. ID 154 remains incomplete as text and is reopened under its current genuine audit key."
+}

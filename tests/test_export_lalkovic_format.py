@@ -30,6 +30,22 @@ def test_article_line_hides_pdf_url_behind_short_markdown_label():
     assert "Online:" not in line
 
 
+def test_pdf_links_omit_page_fragment_when_page_is_unknown():
+    article = {
+        "id": 2127,
+        "title": "Monografia",
+        "pages": "",
+        "pdf_url": "https://example.test/monografia.pdf",
+        "has_map_plan": True,
+    }
+
+    assert "(https://example.test/monografia.pdf)" in exporter.article_line(article, markdown=True)
+    assert "#page=" not in exporter.article_line(article, markdown=True)
+    map_entry = exporter.render_maps_and_plans([article], markdown=True)
+    assert "(https://example.test/monografia.pdf)" in map_entry
+    assert "#page=" not in map_entry
+
+
 def test_plain_article_line_uses_readable_labeled_block():
     article = {
         "id": 816,
@@ -846,6 +862,26 @@ def test_build_pdf_from_html_writes_pdf_document_metadata(monkeypatch, tmp_path)
     assert "-Subject=Digitálna bibliografia Spravodaja Slovenskej speleologickej spoločnosti" in metadata_command
     assert any(argument.startswith("-Keywords=") and "speleológia" in argument for argument in metadata_command)
     assert str(pdf_path) == metadata_command[-1]
+
+
+def test_write_pdf_metadata_falls_back_to_pikepdf(monkeypatch, tmp_path):
+    pikepdf = pytest.importorskip("pikepdf")
+    pdf_path = tmp_path / "export.pdf"
+    pdf = pikepdf.Pdf.new()
+    pdf.add_blank_page()
+    pdf.save(pdf_path)
+    pdf.close()
+    pdf_path.chmod(0o644)
+    monkeypatch.setattr(exporter.shutil, "which", lambda binary: None)
+
+    exporter.write_pdf_metadata(pdf_path, title="Bibliografia časopisu Aragonit")
+
+    with pikepdf.open(pdf_path) as result:
+        assert result.docinfo["/Title"] == "Bibliografia časopisu Aragonit"
+        assert result.docinfo["/Author"] == exporter.PDF_METADATA_AUTHOR
+        assert result.docinfo["/Subject"] == exporter.PDF_METADATA_SUBJECT
+        assert result.docinfo["/Keywords"] == exporter.PDF_METADATA_KEYWORDS
+    assert pdf_path.stat().st_mode & 0o777 == 0o644
 
 
 def test_default_basename_uses_danko_without_duplicate_pdf_suffix():

@@ -101,8 +101,8 @@ def test_export_adds_verified_override_when_no_chunks_exist(tmp_path, monkeypatc
 
 def test_published_index_keeps_corrected_text_and_article_boundaries():
     overrides = exporter.load_fulltext_overrides()
-    ids = [289, 290, 291, 292, 1502, 2579, 2598, 2803, *range(2806, 2815),
-           3993, 3994, 4133, 4134, 4135, 4136, 4996, 5001, 5002]
+    ids = [289, 290, 291, 292, 566, 1502, 1782, 2579, 2598, 2803, *range(2806, 2815),
+           3993, 3994, 4133, 4134, 4135, 4136, 4365, 4366, 4367, 4368, 4996, 5001, 5002]
     for article_id in ids:
         override = overrides[article_id]
         path = ROOT / "web" / "public" / "data" / "fulltext" / override["journal_id"] / f'{override["year"]}.json'
@@ -116,6 +116,33 @@ def test_published_index_keeps_corrected_text_and_article_boundaries():
     assert "BOCNA PRITOKOVA CHODBA DO RIECISKA" not in overrides[3994]["text"]
     assert "PEDAGÓG JÁNOS EDE HANVAI" not in overrides[4996]["text"]
     assert "MOŠNICKÁ JASKYŇA V ZAČIATKOCH" not in overrides[5001]["text"]
+    assert "relevant-\n\n20 2011\nVýskum krasu a jaskýň\nný." in overrides[4368]["text"]
+
+
+def test_aragonit_2000_fulltexts_keep_boundaries_and_quality_review():
+    cases = {
+        3995: (11, 14, "BOCNA PRITOKOVA CHODBA DO RIECISKA", "MITTER, P. (1985)", "BOCNÉ CHODBY PRI PEKELNOM DÓME"),
+        3996: (14, 16, "BOCNÉ CHODBY PRI PEKELNOM DÓME", "HOCHMUTH, Z. (1996)", "DOMERIAVANIE DEMÄNOVSKEJ JASKYNE MIERU"),
+        3997: (17, 19, "DOMERIAVANIE DEMÄNOVSKEJ JASKYNE MIERU", "LUTONSKÝ, M. (1990)", "VLASTNOSTI SPELEOAEROSÓLOV"),
+        3998: (19, 20, "VLASTNOSTI SPELEOAEROSÓLOV", "BOB RO, M. - HANCUtÁK", "ZAUJíMAVÉ NÁLEZY KOSTí"),
+        3999: (21, 23, "ZAUJíMAVÉ NÁLEZY KOSTí", "OBUCH J., 1995", "TROGLOBIONTNÉ CHVOSTOSKOKY"),
+    }
+    overrides = exporter.load_fulltext_overrides()
+    rows = json.loads((ROOT / "web/public/data/fulltext/aragonit/2000.json").read_text())
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    for article_id, (start, end, heading, ending, next_heading) in cases.items():
+        override = overrides[article_id]
+        assert (override["pdf_page_start"], override["pdf_page_end"]) == (start, end)
+        assert override["text"].startswith(heading)
+        assert ending in override["text"]
+        assert next_heading not in override["text"]
+        assert [row["t"] for row in rows if row["a"] == article_id] == [
+            chunk["text"] for chunk in exporter.chunk_text(exporter.clean_fulltext(override["text"]), 3200, 350)
+        ]
+        assert any(
+            incident["id"] == article_id and incident["primary_issue"] == "residual_bad_diacritic_tokens"
+            for incident in queue["incidents"]
+        )
 
 
 def test_slovensky_kras_fulltexts_have_verified_ranges_and_leave_review_queue():

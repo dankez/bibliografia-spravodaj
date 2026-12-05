@@ -113,6 +113,16 @@ test('links the Slovensky kras article to its physical start', () => {
   assert.equal(getPdfPageNumber(articles.find((article) => article.id === 5702)), 108);
 });
 
+test('links the Slovensky kras supplement to the verified SSJ PDF', () => {
+  const articles = JSON.parse(readFileSync(new URL('../src/data/articles.json', import.meta.url), 'utf8'));
+  const url = 'https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf';
+  for (const [id, page] of [[4778, 4], [4779, 5], [4780, 25], [4781, 55], [4782, 61],
+    [4783, 67], [4784, 81], [4785, 87], [4786, 97], [4787, 111], [4788, 125]]) {
+    const article = articles.find((item) => item.id === id);
+    assert.deepEqual(getPdfPageLink(article), { page, url: `${url}#page=${page}` });
+  }
+});
+
 test('links corrected articles to their verified physical starts', () => {
   const articles = JSON.parse(readFileSync(new URL('../src/data/articles.json', import.meta.url), 'utf8'));
   const offsets = JSON.parse(readFileSync(new URL('../src/data/pdf_page_offsets.json', import.meta.url), 'utf8'));

@@ -1,0 +1,290 @@
+{
+  "audit": {
+    "mode": "read-only; no production data, code, tests, commits, or deploys changed",
+    "scope": "14 articles: requested 12 plus critical IDs 395 and 3823",
+    "selection_note": "The deterministic no-override group is 63, 97, 110, 154: lowest eligible article IDs from the 652-to-415 queue difference; ID 568 was not selected.",
+    "method_note": "Compared current override text or overlap-reconstructed web shards with bibliographic metadata and locally cached PDFs. Reviewed page images and article boundaries. No OCR engine or external API used. Source printing errors and historical spellings are not treated as transcription errors.",
+    "category_definitions": {
+      "faithful": "Full article and boundaries visually checked; no material transcription divergence found. Does not mean professional copy-editing.",
+      "improved": "A concrete benefit is visible versus the supplied baseline; can overlap with residual damage and may be limited to completeness, reflow, or one corrected word.",
+      "residual_damage": "A material omission, OCR error, or reading-order defect remains in the current text.",
+      "regression": "A defect newly introduced by the current change, rather than one already present.",
+      "not_fully_verified": "Only the decisive segment and boundaries were checked, or visual-only material cannot be fully assessed as text."
+    },
+    "counts": {
+      "articles": 14,
+      "faithful": 8,
+      "improved_any": 8,
+      "material_content_or_identity_improvement": 5,
+      "formatting_or_small_normalization_gain": 3,
+      "residual_damage": 6,
+      "regressions_found": 0,
+      "not_fully_verified": 3,
+      "counts_overlap": true
+    },
+    "recommendation": "Do not treat the 250 resolved items as proof of clean text or successful language correction. Continue only with a process that visually validates OCR/column order and retains unresolved defects; the 14-item sample is purposive and not evidence that the remaining items are correct."
+  },
+  "results": [
+    {
+      "id": 3075,
+      "title": "V jaskyni zahynul jaskyniar, prečo a ako sa to stalo",
+      "pdf": "ee1fcae081_163.pdf",
+      "pdf_pages": "physical 21-22; printed 19-20",
+      "metadata": "data/articles_with_urls.json:331991; author Pavol Huťka agrees with PDF byline",
+      "current_text": "data/fulltext_overrides.json:2442",
+      "verification": "full article and end/captions checked",
+      "faithful": true,
+      "improved": true,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "Baseline began with the unrelated caption/text “Obr. 2. Interpretácia geologického rezu…”; current begins “V jaskyni zahynul jaskyniar…” and reproduces the article by Pavol Huťka.",
+      "pdf_evidence": "PDF pp. 19-20 show the target title, byline and article ending/captions; no adjacent article was included."
+    },
+    {
+      "id": 3370,
+      "title": "Ako pokračujeme na Landrovci? Alebo najdlhšia jaskyňa v bradlovom pásme na Slovensku",
+      "pdf": "7c73a6bfef_Spravodaj_SSS_1_2021.pdf",
+      "pdf_pages": "physical 21-24; printed 19-22",
+      "metadata": "data/articles_with_urls.json:364858; Pavol Pospíšil agrees with PDF byline",
+      "current_text": "data/fulltext_overrides.json:2426",
+      "verification": "full article and boundary before the following poem checked",
+      "faithful": true,
+      "improved": true,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "The baseline intro sentence was split over many lines (“…ako ten čas letí, / keď som zistil… / o Landrovskej jaskyni…”); current joins it into one continuous paragraph. No substantive grammatical correction was established.",
+      "pdf_evidence": "Printed pp. 19-22 visually match the article and its end; the following “VYZNANIE” is separate. “Ne oživenie” occurs in the printed original and is not an OCR error."
+    },
+    {
+      "id": 3681,
+      "title": "Speleo Detva",
+      "pdf": "6b3e253dac_Spravodaj_SSS_1_2025_NET.pdf",
+      "pdf_pages": "physical 34-36; printed 32-34",
+      "metadata": "data/articles_with_urls.json:399375; author initials match the printed signature",
+      "current_text": "data/fulltext_overrides.json:2434",
+      "verification": "full article and signature checked",
+      "faithful": true,
+      "improved": true,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "Baseline included the preceding Demänovský-system article and signature (“…Pavel Herich”) before “SPELEO DETVA”; current starts at “SPELEO DETVA” and includes the target report.",
+      "pdf_evidence": "Printed pp. 32-34 show the target report through Ing. Marián Jagerčík’s signature. The printed “24 akcií” conflicts with its own 8+16+1 breakdown, and “Marianka/Marianna” varies in print; these are source inconsistencies, not transcription edits."
+    },
+    {
+      "id": 4630,
+      "title": "Starostlivosť o jaskyne v roku 2022",
+      "pdf": "a6e3941320_Aragon_27_2_web.pdf",
+      "pdf_pages": "physical 29-31; printed 85-87",
+      "metadata": "data/articles_with_urls.json:499706; Pavol Staník and Igor Balciar agree with the signatures",
+      "current_text": "data/fulltext_overrides.json:2450",
+      "verification": "full article, table, photo captions, signatures and next-article boundary checked",
+      "faithful": true,
+      "improved": true,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "Baseline split “Zrekonštruova- / li sme uzáver…” across line/column boundaries; current rejoins “Zrekonštruovali sme uzáver…” and lays out the article text and table coherently.",
+      "pdf_evidence": "Printed pp. 85-87 match the current text; p. 88 starts a different article."
+    },
+    {
+      "id": 3916,
+      "title": "Nový vstupný areál Dobšinskej ľadovej jaskyne",
+      "pdf": "49433feea2_Aragonit3_komplet.pdf",
+      "pdf_pages": "physical 24-25; printed 22-23",
+      "metadata": "data/articles_with_urls.json:424640; Vladimír Janíček agrees with PDF byline",
+      "current_text": "data/fulltext_overrides.json:1946",
+      "verification": "full article and boundary before the next title checked",
+      "faithful": true,
+      "improved": true,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "Baseline title/byline read “DOBŠINSKEj lADOVEj” and “Vladimír Janícek”, and the first paragraph merged across columns; current restores “DOBŠINSKEJ ĽADOVEJ” and “Vladimír Janíček” and readable prose.",
+      "pdf_evidence": "Printed p. 22 contains the title and byline; p. 23 completes the article before “Náučný chodník k Dobšinskej ľadovej jaskyni”."
+    },
+    {
+      "id": 3959,
+      "title": "Nové zábrany na ochranu sintrovej výplne v Demänovskej jaskyni slobody",
+      "pdf": "4d49c30e3f_Aragonit4_komplet.pdf",
+      "pdf_pages": "physical 25; printed 23",
+      "metadata": "data/articles_with_urls.json:429152; Anton Lucinkiewicz agrees with PDF byline",
+      "current_text": "data/fulltext_overrides.json:2042",
+      "verification": "full single-page article and next-title boundary checked",
+      "faithful": true,
+      "improved": true,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "Baseline title lacked diacritics (“NOVE ZABRANY… SINTROVEj VYPLNE”) and the opening columns were interwoven; current restores “NOVÉ ZÁBRANY… SINTROVEJ VÝPLNE” and a continuous opening paragraph.",
+      "pdf_evidence": "Printed p. 23 shows the article, author, body and caption; the next article begins below it."
+    },
+    {
+      "id": 3885,
+      "title": "Študijná cesta - Francúzsko 1996",
+      "pdf": "9247d89f6c_Aragonit2_komplet.pdf",
+      "pdf_pages": "physical 28-29; printed 26-27",
+      "metadata": "data/articles_with_urls.json:421384; Dušan Mičuch agrees with the byline. Bibliographic pages list 26; continuation occupies printed p. 27.",
+      "current_text": "data/fulltext_overrides.json:2386",
+      "verification": "full article and boundary before Pavel Bella's separate article checked",
+      "faithful": false,
+      "improved": true,
+      "residual_damage": true,
+      "regression": false,
+      "before_after": "Baseline contained only a contents fragment (“Študijná cesta… 27”); current supplies the article body and byline.",
+      "pdf_evidence": "Printed pp. 26-27 show the Micuch article ending before “Poznatky zo študijnej cesty…” by Pavel Bella. Current OCR still renders the cave name as “Aven Crotte de 0arza/”; the PDF reads “Aven Grotte de Marzal”.",
+      "recommended_repairs": [
+        {
+          "type": "B",
+          "context": "Current: „… Aven Crotte de 0arza/ …“ → PDF: „… Aven Grotte de Marzal …“",
+          "recommendation": "Použiť presný názov z PDF; ide o vlastné meno, preto ho neopravovať iba jazykovým odhadom."
+        }
+      ],
+      "metadata_mismatch": "The override's pdf_page_start=4 points to contents, not the article start at physical p. 28; the true start is physical p. 28."
+    },
+    {
+      "id": 2253,
+      "title": "Príspevok k hydrológii Diablovej diery v Branisku",
+      "pdf": "ec3b2bf108_Spravodaj-2006-4.pdf",
+      "pdf_pages": "physical 24-28; printed 23-27",
+      "metadata": "data/articles_with_urls.json:241650; Ján Ducár agrees with PDF byline",
+      "current_text": "data/fulltext_overrides.json:1642",
+      "verification": "all article pages, tables, conclusion and references visually checked",
+      "faithful": false,
+      "improved": true,
+      "residual_damage": true,
+      "regression": false,
+      "before_after": "A small normalization changes baseline “vyvie­račky” to current “vyvieračky”, matching print. This is not a meaningful overall correction: baseline and current still interleave the two columns.",
+      "pdf_evidence": "On printed p. 23 the left column continues “Fenomén Diablova diera …” while the right column begins “Ďalšou prácou publikovanou…”. Current line order puts those clauses together (“…vyvieračky) Ďalšou prácou…”) and breaks “pozornosť” as “pozor nosť”. The article does include its conclusion and literature; no unrelated next article was found."
+      ,"recommended_repairs": [
+        {
+          "type": "A",
+          "context": "„…pozor nosť…“ → „…pozornosť…“",
+          "recommendation": "Spojiť zalomené slovo podľa tlače."
+        },
+        {
+          "type": "C",
+          "context": "Na tlačenej s. 23 sa ľavý stĺpec „Fenomén Diablova diera…“ mieša s pravým stĺpcom „Ďalšou prácou publikovanou…“.",
+          "recommendation": "Znovu zoradiť odseky podľa stĺpcov v PDF; neprepájať susedné úseky iba gramatickou korektúrou. Ide o zostatkovú chybu poradia, nie o preukázanú novú regresiu."
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "title": "Prírastky speleologickej knižnice MSK január – marec 1971",
+      "pdf": "1af3f9d47d_711.pdf",
+      "pdf_pages": "physical 39-41; printed 38-40",
+      "metadata": "data/articles_with_urls.json:6658; no author/byline in source",
+      "current_text": "web/public/data/fulltext/spravodaj_sss/1971.json; reconstructed sample in files/quality-pdf/63-current.txt",
+      "verification": "full bibliography and ending checked",
+      "faithful": false,
+      "improved": false,
+      "residual_damage": true,
+      "regression": false,
+      "before_after": "No text change. The suppressed “geolog.ved” token is a printed bibliographic form, but current “P aleontologie” inserts an OCR space not present in the PDF’s word.",
+      "pdf_evidence": "Printed p. 38 contains “Sborník geolog. ved – Paleontologie…”; pp. 38-40 form the inventory and end without a second article being included.",
+      "recommended_repairs": [
+        {
+          "type": "A",
+          "context": "„…P aleontologie…“ → „…Paleontologie…“",
+          "recommendation": "Odstrániť OCR medzeru v slove; PDF na tlačenej s. 38 má súvislé „Paleontologie“."
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "title": "Prírastky speleologickej knižnice MSK august – október 1971",
+      "pdf": "197c41cd0a_714.pdf",
+      "pdf_pages": "27-29",
+      "metadata": "data/articles_with_urls.json:10044; no author/byline in source",
+      "current_text": "web/public/data/fulltext/spravodaj_sss/1971.json; reconstructed sample in files/quality-pdf/97-current.txt",
+      "verification": "all inventory pages and next-content boundary checked",
+      "faithful": true,
+      "improved": false,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "No text change. The reviewed “ved” in “Sborník geologických ved” matches the printed citation; suppressing that flag was justified.",
+      "pdf_evidence": "Printed pp. 27-29 match the bibliography; the entry is a Czech title, not a Slovak prose sentence to modernize."
+    },
+    {
+      "id": 110,
+      "title": "Prírastky speleologickej knižnice MSK november 1971 – február 1972",
+      "pdf": "ca80051bf1_721.pdf",
+      "pdf_pages": "physical 36-41; printed 35-40",
+      "metadata": "data/articles_with_urls.json:11277; no author/byline in source",
+      "current_text": "web/public/data/fulltext/spravodaj_sss/1972.json; reconstructed sample in files/quality-pdf/110-current.txt",
+      "verification": "all inventory pages, final page and next-page boundary checked",
+      "faithful": true,
+      "improved": false,
+      "residual_damage": false,
+      "regression": false,
+      "before_after": "No text change. Current “Paleon- / tologie” preserves the printed line-end hyphen; it is not a split-word defect.",
+      "pdf_evidence": "Printed p. 35 visibly has “Paleon- / tologie, sv.14/1971”; printed p. 40 ends the inventory, and p. 41 is separate content."
+    },
+    {
+      "id": 154,
+      "title": "A nakoniec trochu humoru",
+      "pdf": "3696b9820c_733.pdf",
+      "pdf_pages": "printed 35-37",
+      "metadata": "data/articles_with_urls.json:15644; J. Švančara is named in the cartoon caption",
+      "current_text": "web/public/data/fulltext/spravodaj_sss/1972.json; reconstructed sample in files/quality-pdf/154-current.txt",
+      "verification": "cartoon pages and following-page boundary visually checked; text completeness not verifiable from shard",
+      "faithful": false,
+      "improved": false,
+      "residual_damage": true,
+      "regression": false,
+      "not_fully_verified": true,
+      "before_after": "No text change; the shard contains only “35 / 36 / 37”. The prose false-positive may be a valid rejection for a cartoon, but this is not a complete textual representation.",
+      "pdf_evidence": "Printed pp. 35-37 contain drawings, a heading/caption and lettering within the cartoons; these words are absent from the shard. Printed p. 38 begins “Aktuality”.",
+      "recommended_repairs": [
+        {
+          "type": "C",
+          "context": "Aktuálny shard: „35 / 36 / 37“; v PDF sú na týchto stranách aj nadpis, titulok a nápisy v kresbách.",
+          "recommendation": "Buď zachovať rozhodnutie ako obrazový/humorný obsah s výslovným označením, že textová reprezentácia je neúplná, alebo nápisy prepísať priamo podľa kresieb; samotná gramatická korektúra chýbajúci obsah neobnoví."
+        }
+      ]
+    },
+    {
+      "id": 395,
+      "title": "IV. valné zhromaždenie SSS",
+      "pdf": "144d59238b_Spravodaj_SSS_1_1980.pdf",
+      "pdf_pages": "decisive checks: physical 7 (printed 5), 8 (printed 6), 19 (printed 17); boundaries physical 6-19",
+      "metadata": "data/articles_with_urls.json:39930; M. Erdős is credited as compiler at article end",
+      "current_text": "data/fulltext_overrides.json:98; decisive text in files/quality-pdf/395-current.txt:44,62,483",
+      "verification": "critical passages and start/end boundaries checked only; not a full pass",
+      "faithful": false,
+      "improved": false,
+      "residual_damage": true,
+      "regression": false,
+      "not_fully_verified": true,
+      "before_after": "The supplied baseline and current text both retain “v týchto hlavn9ch sme roch”; current also has “Správu kontr6lnej a rev[znej komisie” and “c l uskutočni( v9menu…”. No correction is demonstrated in these passages.",
+      "pdf_evidence": "Printed p. 5 reads “Správu kontrolnej a revíznej komisie SSS…”; printed p. 6 reads “v týchto hlavných smeroch”; printed p. 17 reads “c) uskutočniť výmenu členských preukazov…”.",
+      "recommended_repairs": [
+        {
+          "type": "A",
+          "context": "„Správu kontr6lnej a rev[znej komisie“ → „Správu kontrolnej a revíznej komisie“ (PDF printed p. 5); „v týchto hlavn9ch sme roch“ → „v týchto hlavných smeroch“ (p. 6); „c l uskutočni( v9menu člensk9ch preukazov“ → „c) uskutočniť výmenu členských preukazov“ (p. 17).",
+          "recommendation": "Nahradiť lokálne zamenené znaky a rozdelené slová podľa overených tlačených riadkov; nemení sa tým obsah zápisnice."
+        }
+      ]
+    },
+    {
+      "id": 3823,
+      "title": "Porovnanie chemického zloženia a kvality vôd Ochtinskej aragonitovej jaskyne s vybranými jaskyňami štôlne Kapusta",
+      "pdf": "0d226907b7_Aragon_29_1_web1.pdf",
+      "pdf_pages": "decisive comparison physical 22 (printed 20); title physical 14 (printed 12); end physical 24 (printed 22), next article physical 25",
+      "metadata": "data/articles_with_urls.json:414856; Dagmar Haviarová agrees with byline",
+      "current_text": "data/fulltext_overrides.json:2418; decisive text in files/quality-pdf/3823-current.txt:975-977",
+      "verification": "critical damaged passage and boundaries checked only; not a full pass",
+      "faithful": false,
+      "improved": false,
+      "residual_damage": true,
+      "regression": false,
+      "not_fully_verified": true,
+      "before_after": "The supplied baseline and current text preserve the same column-mixed sequence. Current reads “Pri mikrobiologických ukazovateľoch … podľa naa chemických ukazovateľov neboli vo vode koliformných baktériách…”, an ungrammatical splice; title casing is also OCR-damaged.",
+      "pdf_evidence": "Printed p. 20 has three columns: the physical/chemical-limit discussion, the separate “Pri mikrobiologických ukazovateľoch (tab. 5)…” passage, and the SK200280FK regulatory comparison. Current order interleaves them. Printed p. 22 concludes the article; printed p. 23 starts a different article.",
+      "recommended_repairs": [
+        {
+          "type": "C",
+          "context": "Aktuálny splice „…podľa naa chemických ukazovateľov neboli vo vode koliformných baktériách…“; PDF printed p. 20 má oddelené úseky „V rámci stanovených fyzikálnych a chemických ukazovateľov…“ a „Pri mikrobiologických ukazovateľoch (tab. 5) boli prekročené medzné hodnoty pri koliformných baktériách…“, pričom ďalší samostatný odsek začína „V rámci porovnania stanovených ukazovateľov…“.",
+          "recommendation": "Zostaviť text znovu po stĺpcoch v poradí tlače (ľavý, stredný, pravý) a zachovať tri odseky; slovná/gramatická náhrada nemôže opraviť ich premiešané poradie."
+        }
+      ]
+    }
+  ]
+}

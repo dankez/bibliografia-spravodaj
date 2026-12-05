@@ -1,0 +1,108 @@
+{
+  "production_unchanged_during_audit": true,
+  "production_files_checked": 145,
+  "comparison": {
+    "population": 237,
+    "changed_text": 168,
+    "changed_non_whitespace": 168,
+    "unchanged_text": 69,
+    "changed_with_override": 168,
+    "changed_without_override": 0,
+    "overrides_mismatching_index": [],
+    "reconstruction_mismatches": [],
+    "authors_changed_vs_HEAD": [],
+    "titles_changed_vs_HEAD": [],
+    "old_empty_now_nonempty": [
+      4001,
+      4002,
+      4003,
+      4004,
+      4005,
+      4008,
+      4016
+    ],
+    "old_nonempty_now_empty": [],
+    "metrics": {
+      "replacement_chars": {
+        "before": 6,
+        "after": 0,
+        "records_before": 5,
+        "records_after": 0
+      },
+      "private_use_chars": {
+        "before": 261,
+        "after": 42,
+        "records_before": 28,
+        "records_after": 5
+      },
+      "control_chars": {
+        "before": 590,
+        "after": 0,
+        "records_before": 2,
+        "records_after": 0
+      },
+      "other_hidden_chars": {
+        "before": 0,
+        "after": 0,
+        "records_before": 0,
+        "records_after": 0
+      },
+      "bad_diacritic_token_count": {
+        "before": 198,
+        "after": 44,
+        "records_before": 150,
+        "records_after": 42
+      },
+      "hyphen_linebreaks": {
+        "before": 1399,
+        "after": 371,
+        "records_before": 126,
+        "records_after": 30
+      }
+    },
+    "early_missing_ids": [
+      81,
+      111,
+      387,
+      1829,
+      2037,
+      566,
+      4006,
+      4007,
+      4009,
+      4022,
+      4023,
+      4024,
+      4025,
+      4026,
+      1782,
+      4367
+    ]
+  },
+  "pdf_audit": {
+    "mode": "read-only; no production data, code, tests, commits, or deploys changed",
+    "scope": "14 articles: requested 12 plus critical IDs 395 and 3823",
+    "selection_note": "The deterministic no-override group is 63, 97, 110, 154: lowest eligible article IDs from the 652-to-415 queue difference; ID 568 was not selected.",
+    "method_note": "Compared current override text or overlap-reconstructed web shards with bibliographic metadata and locally cached PDFs. Reviewed page images and article boundaries. No OCR engine or external API used. Source printing errors and historical spellings are not treated as transcription errors.",
+    "category_definitions": {
+      "faithful": "Full article and boundaries visually checked; no material transcription divergence found. Does not mean professional copy-editing.",
+      "improved": "A concrete benefit is visible versus the supplied baseline; can overlap with residual damage and may be limited to completeness, reflow, or one corrected word.",
+      "residual_damage": "A material omission, OCR error, or reading-order defect remains in the current text.",
+      "regression": "A defect newly introduced by the current change, rather than one already present.",
+      "not_fully_verified": "Only the decisive segment and boundaries were checked, or visual-only material cannot be fully assessed as text."
+    },
+    "counts": {
+      "articles": 14,
+      "faithful": 8,
+      "improved_any": 8,
+      "material_content_or_identity_improvement": 5,
+      "formatting_or_small_normalization_gain": 3,
+      "residual_damage": 6,
+      "regressions_found": 0,
+      "not_fully_verified": 3,
+      "counts_overlap": true
+    },
+    "recommendation": "Do not treat the 250 resolved items as proof of clean text or successful language correction. Continue only with a process that visually validates OCR/column order and retains unresolved defects; the 14-item sample is purposive and not evidence that the remaining items are correct."
+  },
+  "conclusion": "Real benefit is demonstrated, but the resolved-item counter is not a count of fully corrected or grammatically proofread articles. This is not a complete visual audit of all 250 claimed resolved items."
+}

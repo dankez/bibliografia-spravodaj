@@ -2,28 +2,28 @@
   "version": 2,
   "source": "data/research_chunks.jsonl",
   "index_dir": "web/public/data/fulltext",
-  "chunks": 26136,
-  "articles": 5754,
-  "text_chars": 74489121,
-  "bytes": 82472429,
+  "chunks": 26172,
+  "articles": 5767,
+  "text_chars": 74597774,
+  "bytes": 82591560,
   "journals": [
     {
       "journal_id": "aragonit",
-      "chunks": 4131,
-      "articles": 826,
-      "bytes": 13022022
+      "chunks": 4167,
+      "articles": 839,
+      "bytes": 13138956
     },
     {
       "journal_id": "slovensky_kras",
       "chunks": 11115,
       "articles": 1264,
-      "bytes": 36813812
+      "bytes": 36813990
     },
     {
       "journal_id": "spravodaj_sss",
       "chunks": 10890,
       "articles": 3664,
-      "bytes": 32636595
+      "bytes": 32638614
     }
   ],
   "shards": [
@@ -31,9 +31,9 @@
       "journal_id": "aragonit",
       "year": 1996,
       "path": "fulltext/aragonit/1996.json",
-      "chunks": 103,
+      "chunks": 102,
       "articles": 38,
-      "bytes": 296367
+      "bytes": 297522
     },
     {
       "journal_id": "aragonit",
@@ -49,23 +49,23 @@
       "path": "fulltext/aragonit/1998.json",
       "chunks": 120,
       "articles": 41,
-      "bytes": 346763
+      "bytes": 348230
     },
     {
       "journal_id": "aragonit",
       "year": 1999,
       "path": "fulltext/aragonit/1999.json",
-      "chunks": 112,
+      "chunks": 101,
       "articles": 43,
-      "bytes": 306408
+      "bytes": 271190
     },
     {
       "journal_id": "aragonit",
       "year": 2000,
       "path": "fulltext/aragonit/2000.json",
-      "chunks": 74,
-      "articles": 29,
-      "bytes": 219699
+      "chunks": 128,
+      "articles": 42,
+      "bytes": 388882
     },
     {
       "journal_id": "aragonit",
@@ -95,9 +95,9 @@
       "journal_id": "aragonit",
       "year": 2008,
       "path": "fulltext/aragonit/2008.json",
-      "chunks": 221,
+      "chunks": 215,
       "articles": 54,
-      "bytes": 699887
+      "bytes": 680234
     },
     {
       "journal_id": "aragonit",
@@ -337,7 +337,7 @@
       "path": "fulltext/slovensky_kras/1977.json",
       "chunks": 161,
       "articles": 17,
-      "bytes": 537367
+      "bytes": 537545
     },
     {
       "journal_id": "slovensky_kras",
@@ -873,7 +873,7 @@
       "path": "fulltext/spravodaj_sss/1992.json",
       "chunks": 90,
       "articles": 43,
-      "bytes": 253454
+      "bytes": 255470
     },
     {
       "journal_id": "spravodaj_sss",
@@ -897,7 +897,7 @@
       "path": "fulltext/spravodaj_sss/1995.json",
       "chunks": 174,
       "articles": 58,
-      "bytes": 522454
+      "bytes": 522008
     },
     {
       "journal_id": "spravodaj_sss",
@@ -921,7 +921,7 @@
       "path": "fulltext/spravodaj_sss/1998.json",
       "chunks": 252,
       "articles": 79,
-      "bytes": 752522
+      "bytes": 752971
     },
     {
       "journal_id": "spravodaj_sss",

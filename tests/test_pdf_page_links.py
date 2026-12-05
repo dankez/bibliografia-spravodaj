@@ -151,6 +151,39 @@ def test_slovensky_kras_import_links_to_the_actual_article_start():
         assert pdf_page_links.linked_pdf_page(article) == 108
 
 
+def test_slovensky_kras_supplement_links_to_verified_ssj_pages():
+    url = "https://www.ssj.sk/web/user_files/SlovKras-kompl.pdf"
+    cases = {4778: (4, 4), 4779: (5, 24), 4780: (25, 54),
+             4781: (55, 60), 4782: (61, 66), 4783: (67, 80),
+             4784: (81, 86), 4785: (87, 96), 4786: (97, 110),
+             4787: (111, 124), 4788: (125, 125)}
+    for path in [ROOT / "data/articles_with_urls.json", ROOT / "web/src/data/articles.json"]:
+        articles = {a["id"]: a for a in json.loads(path.read_text(encoding="utf-8"))}
+        for article_id, (start, end) in cases.items():
+            article = articles[article_id]
+            assert article["pdf_url"] == url
+            assert (article["pdf_page_start"], article["pdf_page_end"]) == (start, end)
+            assert pdf_page_links.linked_pdf_page(article) == start
+            assert export_public_sqlite.pdf_page(article) == start
+            assert export_lalkovic_format.pdf_link_page(article) == str(start)
+
+    for path, id_field, link_field in [
+        (ROOT / "web/src/data/caves.json", "id", "pdf_link"),
+        (ROOT / "data/research_timelines.json", "article_id", "pdf_url"),
+    ]:
+        groups = json.loads(path.read_text(encoding="utf-8"))
+        matched = 0
+        for group in groups:
+            for entry in group["articles"]:
+                article_id = entry.get(id_field)
+                if article_id in cases:
+                    assert entry[link_field] == f"{url}#page={cases[article_id][0]}"
+                    if id_field == "id":
+                        assert entry["pdf_url"] == url
+                    matched += 1
+        assert matched
+
+
 def test_corrected_articles_link_to_verified_pages():
     for path in [ROOT / "data" / "articles_with_urls.json", ROOT / "web" / "src" / "data" / "articles.json"]:
         articles = {article["id"]: article for article in json.loads(path.read_text(encoding="utf-8"))}
@@ -168,6 +201,30 @@ def test_1979_article_has_verified_physical_page_but_open_text_review():
     incident = next(row for row in queue["incidents"] if row["id"] == 387)
     assert incident["primary_issue"] == "very_short_text"
     assert incident["pdf_links"][0]["page"] == 19
+
+
+def test_missing_chimanta_pdf_is_not_linked_to_another_publication():
+    for path in [ROOT / "data/articles_with_urls.json", ROOT / "web/src/data/articles.json"]:
+        article = next(a for a in json.loads(path.read_text(encoding="utf-8")) if a["id"] == 2127)
+        assert not article["pdf_url"]
+        assert not article["cover_url"]
+    queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
+    incident = next(row for row in queue["incidents"] if row["id"] == 2127)
+    assert incident["primary_issue"] == "empty_text"
+    assert not incident["pdf_links"]
+
+
+def test_reviewed_articles_use_correct_physical_pages_and_cover():
+    cases = {566: (38, 38), 1782: (2, 2), 1905: (1, 194),
+             4365: (5, 13), 4366: (13, 18), 4367: (19, 21), 4368: (21, 28)}
+    for path in [ROOT / "data/articles_with_urls.json", ROOT / "web/src/data/articles.json"]:
+        articles = {a["id"]: a for a in json.loads(path.read_text(encoding="utf-8"))}
+        for article_id, expected in cases.items():
+            article = articles[article_id]
+            assert (article["pdf_page_start"], article["pdf_page_end"]) == expected
+            assert pdf_page_links.linked_pdf_page(article) == expected[0]
+        assert articles[1782]["issue"] == "1"
+        assert articles[1782]["cover_url"] == "/covers/spravodaj_sss/2002_1_8084e81e0a.webp"
 
 
 def test_aragonit_2000_missing_fulltexts_have_verified_page_ranges():
@@ -222,6 +279,7 @@ def test_aragonit_2000_missing_fulltexts_have_verified_page_ranges():
     queue = json.loads((ROOT / "web/public/data/fulltext_review_queue.json").read_text())
     incidents = {row["id"]: row for row in queue["incidents"]}
     for article_id, (printed, start, _) in cases.items():
-        assert incidents[article_id]["primary_issue"] == "empty_text"
+        expected = "residual_bad_diacritic_tokens" if article_id in range(3995, 4000) else "empty_text"
+        assert incidents[article_id]["primary_issue"] == expected
         assert incidents[article_id]["pages"] == printed
         assert incidents[article_id]["pdf_links"][0]["page"] == start
