@@ -215,7 +215,7 @@ def apply_patch_to_file(path: Path, patch: dict[str, Any]) -> bool:
     conflicting = [
         field
         for field in patch["changed_fields"]
-        if comparable_value(article, field) != patch["original"][field]
+        if comparable_value(article, field) not in (patch["original"][field], patch["proposed"][field]) and not (patch["original"][field] is None and comparable_value(article, field) in (0, ""))
     ]
     if conflicting:
         raise ValueError(f"Aktuálne dáta sa zmenili od nahlásenia. Konflikt v {path}: {', '.join(conflicting)}")
