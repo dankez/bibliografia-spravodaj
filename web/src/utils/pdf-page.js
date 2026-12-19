@@ -24,9 +24,8 @@ export function getPdfPageNumber(article, issueOffsets = {}) {
   if (journalId === 'spravodaj_sss') {
     const physicalStart = Number(article.pdf_page_start);
     const articleOffset = explicitOffset(article);
-    if (Number.isFinite(physicalStart) && article.pdf_page_start !== null && article.pdf_page_start !== undefined && articleOffset !== null) {
-      return physicalStart + articleOffset;
-    }
+    // pdf_page_offset is relative to the printed page; pdf_page_start is
+    // already the physical PDF page, so the offset must not be added to it.
     if (start === null) {
       return Number.isFinite(physicalStart) && physicalStart > 0 ? physicalStart : 1;
     }
@@ -40,8 +39,10 @@ export function getPdfPageNumber(article, issueOffsets = {}) {
     return Math.floor(start / (mapping.divisor ?? 1)) + offset;
   }
 
+  const articleOffset = explicitOffset(article);
+  if (articleOffset !== null && start !== null) return Math.max(1, start + articleOffset);
   const pageStart = Number(article.pdf_page_start || start || 1);
-  return pageStart + (explicitOffset(article) ?? DEFAULT_PDF_PAGE_OFFSET);
+  return pageStart + DEFAULT_PDF_PAGE_OFFSET;
 }
 
 export function getPdfPageLink(article, issueOffsets = {}) {
