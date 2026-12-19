@@ -23,7 +23,7 @@ jobs:
 
       - name: Apply structured errata
         id: apply
-        run: python3 scripts/apply_errata_issue.py
+        run: for n in $(echo "$ISSUE_NUMBER" | tr ',' ' '); do ISSUE_NUMBER=$n python3 scripts/apply_errata_issue.py; done
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
