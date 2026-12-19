@@ -26,8 +26,13 @@ export function getPdfPageNumber(article, issueOffsets = {}) {
     const articleOffset = explicitOffset(article);
     // pdf_page_offset is relative to the printed page; pdf_page_start is
     // already the physical PDF page, so the offset must not be added to it.
+    // A stored offset of 0 is a placeholder in most records: when a physical
+    // start page is stored, it is more reliable than printed + 0.
     if (start === null) {
       return Number.isFinite(physicalStart) && physicalStart > 0 ? physicalStart : 1;
+    }
+    if (articleOffset === 0 && Number.isFinite(physicalStart) && physicalStart > 0) {
+      return physicalStart;
     }
     const mapping = issueOffsets[normalizedPdfUrl(article.pdf_url)] ?? DEFAULT_PDF_PAGE_OFFSET;
     if (articleOffset !== null) return start + articleOffset;
@@ -40,8 +45,9 @@ export function getPdfPageNumber(article, issueOffsets = {}) {
   }
 
   const articleOffset = explicitOffset(article);
-  if (articleOffset !== null && start !== null) return Math.max(1, start + articleOffset);
   const pageStart = Number(article.pdf_page_start || start || 1);
+  if (articleOffset === 0) return Math.max(1, pageStart);
+  if (articleOffset !== null && start !== null) return Math.max(1, start + articleOffset);
   return pageStart + DEFAULT_PDF_PAGE_OFFSET;
 }
 
