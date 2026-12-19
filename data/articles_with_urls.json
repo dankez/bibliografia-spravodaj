@@ -15736,7 +15736,8 @@
     "has_map_plan": false,
     "map_plan_score": 0.0,
     "map_plan_pages": [],
-    "cover_url": "/covers/spravodaj_sss/1973_3_3696b9820c.webp"
+    "cover_url": "/covers/spravodaj_sss/1973_3_3696b9820c.webp",
+    "pdf_page_offset": 1
   },
   {
     "id": 155,
@@ -103021,7 +103022,8 @@
     "has_map_plan": false,
     "map_plan_score": 0.0,
     "map_plan_pages": [],
-    "cover_url": "/covers/spravodaj_sss/1992_2_2b7827f706.webp"
+    "cover_url": "/covers/spravodaj_sss/1992_2_2b7827f706.webp",
+    "pdf_page_offset": 2
   },
   {
     "id": 996,
@@ -150238,7 +150240,8 @@
     "map_plan_pages": [],
     "author_source": "manual_tail_signature_review",
     "author_confidence": 1.0,
-    "cover_url": "/covers/spravodaj_sss/1998_4_25b7949179.webp"
+    "cover_url": "/covers/spravodaj_sss/1998_4_25b7949179.webp",
+    "pdf_page_offset": 2
   },
   {
     "id": 1433,
@@ -434552,7 +434555,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 32,
     "pdf_page_end": 34,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Dobšinská ľadová jaskyňa"
     ],
@@ -434658,7 +434661,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 35,
     "pdf_page_end": 38,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -434762,7 +434765,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 38,
     "pdf_page_end": 41,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -434867,7 +434870,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 41,
     "pdf_page_end": 42,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -434971,7 +434974,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 43,
     "pdf_page_end": 44,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -435075,7 +435078,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 44,
     "pdf_page_end": 45,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Jaskyňa Petralona"
     ],
@@ -435285,7 +435288,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 46,
     "pdf_page_end": 48,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -435389,7 +435392,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 48,
     "pdf_page_end": 50,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -435597,7 +435600,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 50,
     "pdf_page_end": 51,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -436331,7 +436334,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 54,
     "pdf_page_end": 55,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -436749,7 +436752,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 56,
     "pdf_page_end": 57,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -436959,7 +436962,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 58,
     "pdf_page_end": 58,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -466037,7 +466040,7 @@
     "created_at": "2026-06-19T18:54:05.006730+00:00",
     "pdf_page_start": 73,
     "pdf_page_end": 95,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": -86,
     "caves": [],
     "caves_verified": false,
     "tags": [
