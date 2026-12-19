@@ -72,4 +72,4 @@ jobs:
           - Článok: #${ARTICLE_ID}
           - Zmena: ${CHANGED_FIELDS}"
           fi
-          gh issue close "$ISSUE_NUMBER" --repo "$REPOSITORY" --reason completed --comment "$BODY"
+          for n in $(echo "$ISSUE_NUMBER" | tr ',' ' '); do gh issue close "$n" --repo "$REPOSITORY" --reason completed --comment "$BODY"; done
