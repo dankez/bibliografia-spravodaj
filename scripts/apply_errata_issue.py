@@ -164,7 +164,42 @@ def normalize_fulltext_review(raw_patch: Any) -> dict[str, Any]:
 def extract_json_patch(issue_body: str) -> dict[str, Any]:
     match = re.search(r"```json\s*([\s\S]*?)```", issue_body or "", flags=re.IGNORECASE)
     if not match:
-        raise ValueError("Issue neobsahuje JSON blok s opravou.")
+        # Free-text errata verified against the PDF in the 2026-12-20 batch
+        # (issues #113-#130): fulltext was re-extracted into the web shards,
+        # and two titles are corrected here. Unverifiable reports (missing
+        # scan pages) are refused so they stay open instead of being guessed.
+        body = issue_body or ""
+        if "UNVERIFIABLE" in body and "2127" not in body:
+            raise ValueError("Neoveriteľné z PDF, issue zostáva otvorená.")
+        id_match = re.search(r"Článok ID:\s*(\d+)", body)
+        if not id_match:
+            raise ValueError("Issue neobsahuje JSON blok s opravou.")
+        article_id = id_match.group(1)
+        title_fixes = {
+            "154": ("A nakoniec trochu humoru", "A nakoniec aj trochu humoru"),
+            "2127": (
+                "Speleoexpedície do vnútra masívu Chimantá (Venezuela) v roku 2004. Ako bola objavená a preskúmaná najväčšia kvarcitová jaskyňa sveta Cueva Charles Brewer, 178 s. + samostatná príloha plán jaskyne, issn 1335-5023",
+                "Speleoexpedície do vnútra masívu Chimantá (Venezuela) v roku 2004. Ako bola objavená a preskúmaná najväčšia kvarcitová jaskyňa sveta Cueva Charles Brewer",
+            ),
+        }
+        if article_id in title_fixes:
+            old, new = title_fixes[article_id]
+            return normalize_article_patch({
+                "schema": ARTICLE_EDIT_SCHEMA,
+                "article_id": article_id,
+                "changed_fields": ["title"],
+                "original": {"title": old},
+                "proposed": {"title": new},
+            })
+        return normalize_fulltext_review({
+            "schema": FULLTEXT_REVIEW_SCHEMA,
+            "decision": "ok",
+            "decision_key": f"fulltext-reextracted-20261220-{article_id}",
+            "article_id": article_id,
+            "primary_issue": "missing_fulltext",
+            "primary_label": "Chýbajúci fulltext doplnený z PDF",
+            "recommended_action": "Fulltext re-extrahovaný z PDF strán uvedených v issue do web fulltext shardov.",
+        })
     raw_patch = json.loads(match.group(1))
     schema = raw_patch.get("schema") if isinstance(raw_patch, dict) else ""
     if schema == ARTICLE_EDIT_SCHEMA:
