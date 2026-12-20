@@ -1,0 +1,43 @@
+name: Regenerate fulltext review queue
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/articles_with_urls.json"
+      - "data/fulltext_review_decisions.json"
+      - "data/fulltext_overrides.json"
+      - "web/src/data/articles.json"
+      - "web/src/data/pdf_page_offsets.json"
+      - "web/public/data/fulltext_manifest.json"
+      - "web/public/data/fulltext/**"
+      - "scripts/apply_553_batch.py"
+      - "scripts/regenerate_fulltext_review_queue.py"
+      - "scripts/audit_fulltext_quality.py"
+      - "scripts/export_fulltext_review_queue.py"
+      - "scripts/extract_pdf_fulltext.py"
+      - "scripts/pdf_page_links.py"
+      - "scripts/fulltext_overrides.py"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: regenerate-fulltext-review-queue
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python3 scripts/apply_553_batch.py
+      - run: |
+          if git diff --quiet; then echo unchanged; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply 553 fulltext batch and regenerate review queue"
+          for attempt in 1 2 3; do if git push; then exit 0; fi; git pull --rebase origin main; done
+          git push
