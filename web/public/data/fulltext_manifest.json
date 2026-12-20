@@ -2,10 +2,10 @@
   "version": 2,
   "source": "data/research_chunks.jsonl",
   "index_dir": "web/public/data/fulltext",
-  "chunks": 26136,
+  "chunks": 26212,
   "articles": 5754,
   "text_chars": 74489121,
-  "bytes": 82472429,
+  "bytes": 82707674,
   "journals": [
     {
       "journal_id": "aragonit",
@@ -63,9 +63,9 @@
       "journal_id": "aragonit",
       "year": 2000,
       "path": "fulltext/aragonit/2000.json",
-      "chunks": 74,
-      "articles": 29,
-      "bytes": 219699
+      "chunks": 150,
+      "articles": 42,
+      "bytes": 450522
     },
     {
       "journal_id": "aragonit",
@@ -873,7 +873,7 @@
       "path": "fulltext/spravodaj_sss/1992.json",
       "chunks": 90,
       "articles": 43,
-      "bytes": 253454
+      "bytes": 255924
     },
     {
       "journal_id": "spravodaj_sss",
@@ -921,7 +921,7 @@
       "path": "fulltext/spravodaj_sss/1998.json",
       "chunks": 252,
       "articles": 79,
-      "bytes": 752522
+      "bytes": 754474
     },
     {
       "journal_id": "spravodaj_sss",
