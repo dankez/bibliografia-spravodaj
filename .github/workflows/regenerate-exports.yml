@@ -1,0 +1,46 @@
+name: Regenerate public exports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/articles_with_urls.json"
+      - "scripts/generate_public_exports.py"
+      - "scripts/export_lalkovic_format.py"
+      - "scripts/export_public_sqlite.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-public-exports
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install wkhtmltopdf and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wkhtmltopdf fonts-dejavu-core
+      - name: Regenerate exports
+        run: python3 scripts/generate_public_exports.py
+      - name: Commit regenerated exports
+        run: |
+          if git diff --quiet -- data/exports web/public/exports; then
+            echo "Exports unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/exports web/public/exports
+          git commit -m "Regenerate public exports"
+          git push
