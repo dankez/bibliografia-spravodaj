@@ -15645,7 +15645,7 @@
     "authors": [
       "Švančara, J."
     ],
-    "title": "A nakoniec trochu humoru",
+    "title": "A nakoniec aj trochu humoru",
     "pages": "35-37",
     "extras": [
       "3 obr."
@@ -28582,7 +28582,7 @@
     "authors": [
       "Erdős, M."
     ],
-    "title": "Jaskyniari Slovenskej spleologickej spoločnosti vo vzťahu k zahraničiu",
+    "title": "Jaskyniari Slovenskej speleologickej spoločnosti vo vzťahu k zahraničiu",
     "pages": "11-13",
     "extras": [],
     "year": 1977,
@@ -43400,7 +43400,7 @@
     ],
     "groups": [],
     "wikidata": [],
-    "pdf_page_start": 17,
+    "pdf_page_start": 19,
     "pdf_page_end": 24,
     "detected_features": {
       "photo": {
@@ -202407,7 +202407,7 @@
       "Audy, M.",
       "Vlček, L."
     ],
-    "title": "Expedícia Roraima 2003, Venezuela. Ako bola objavená 4. najdlhšia jaskyňa sveta v kvarcitoch Kryštálové oči (Cueva Ojos de Cristal), 191 s., issn 1335-5023",
+    "title": "Expedícia Roraima 2003, Venezuela. Ako bola objavená 4. najdlhšia jaskyňa sveta v kvarcitoch Kryštálové oči (Cueva Ojos de Cristal)",
     "pages": "1-194",
     "extras": [],
     "year": 2003,
@@ -227382,7 +227382,7 @@
       "Brewer-Carías, Ch.",
       "Audy, M."
     ],
-    "title": "Speleoexpedície do vnútra masívu Chimantá (Venezuela) v roku 2004. Ako bola objavená a preskúmaná najväčšia kvarcitová jaskyňa sveta Cueva Charles Brewer, 178 s. + samostatná príloha plán jaskyne, issn 1335-5023",
+    "title": "Speleoexpedície do vnútra masívu Chimantá (Venezuela) v roku 2004. Ako bola objavená a preskúmaná najväčšia kvarcitová jaskyňa sveta Cueva Charles Brewer",
     "pages": "",
     "extras": [],
     "year": 2005,
@@ -321544,7 +321544,7 @@
       "Redakcia"
     ],
     "title": "Činnosť jaskyniarskych skupín a klubov v roku 2014",
-    "pages": "7-93",
+    "pages": "7-91",
     "extras": [],
     "year": 2015,
     "volume": "XLVI.",
@@ -321565,7 +321565,7 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:18:10.273925+00:00",
-    "pdf_page_start": 7,
+    "pdf_page_start": 9,
     "pdf_page_end": 93,
     "detected_features": {
       "photo": {
@@ -328477,7 +328477,7 @@
   {
     "id": 3044,
     "authors": [
-      "Členovia Speleoklubu Šariš na pracovnej návšteve"
+      "Redakcia"
     ],
     "title": "Činnosť jaskyniarskych skupín a klubov v roku 2015",
     "pages": "6-89",
@@ -328502,8 +328502,8 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:21:10.120929+00:00",
-    "pdf_page_start": 6,
-    "pdf_page_end": 89,
+    "pdf_page_start": 8,
+    "pdf_page_end": 91,
     "detected_features": {
       "photo": {
         "present": true,
@@ -339616,8 +339616,8 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:25:38.210030+00:00",
-    "pdf_page_start": 74,
-    "pdf_page_end": 81,
+    "pdf_page_start": 76,
+    "pdf_page_end": 83,
     "detected_features": {
       "photo": {
         "present": true,
@@ -351266,8 +351266,8 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:29:08.409632+00:00",
-    "pdf_page_start": 6,
-    "pdf_page_end": 102,
+    "pdf_page_start": 8,
+    "pdf_page_end": 104,
     "detected_features": {
       "photo": {
         "present": true,
@@ -360795,8 +360795,8 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:32:59.051491+00:00",
-    "pdf_page_start": 55,
-    "pdf_page_end": 63,
+    "pdf_page_start": 15,
+    "pdf_page_end": 23,
     "detected_features": {
       "photo": {
         "present": true,
@@ -392236,8 +392236,8 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:45:38.533133+00:00",
-    "pdf_page_start": 5,
-    "pdf_page_end": 95,
+    "pdf_page_start": 7,
+    "pdf_page_end": 97,
     "detected_features": {
       "photo": {
         "present": true,
@@ -404389,8 +404389,8 @@
     "wikidata": [],
     "created_by": "codex_structured_toc",
     "created_at": "2026-06-16T07:49:39.339167+00:00",
-    "pdf_page_start": 5,
-    "pdf_page_end": 14,
+    "pdf_page_start": 7,
+    "pdf_page_end": 16,
     "detected_features": {
       "photo": {
         "present": true,
@@ -415511,7 +415511,7 @@
     "created_at": "2026-06-19T18:32:17.029567+00:00",
     "pdf_page_start": 7,
     "pdf_page_end": 8,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -415720,7 +415720,7 @@
     "created_at": "2026-06-19T18:32:17.029567+00:00",
     "pdf_page_start": 13,
     "pdf_page_end": 14,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -416652,7 +416652,7 @@
       "Očkaik, Ľ."
     ],
     "title": "Návštevnosť sprístupnených jaskýň v roku 1995",
-    "pages": "20",
+    "pages": "20-21",
     "extras": [],
     "year": 1996,
     "volume": "1",
@@ -416670,8 +416670,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:32:17.029567+00:00",
     "pdf_page_start": 22,
-    "pdf_page_end": 22,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 23,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -416966,7 +416966,7 @@
       "Janíček, V."
     ],
     "title": "Údržba vstupných areálov jaskyne Domica a Ochtinskej aragonitovej jaskyne",
-    "pages": "22",
+    "pages": "22-23",
     "extras": [],
     "year": 1996,
     "volume": "1",
@@ -416984,8 +416984,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:32:17.029567+00:00",
     "pdf_page_start": 24,
-    "pdf_page_end": 24,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 25,
+    "pdf_page_offset": 2,
     "caves": [
       "jaskyňa Domica",
       "Ochtinská aragonitová jaskyňa"
@@ -418770,7 +418770,7 @@
     "created_at": "2026-06-19T18:32:17.029567+00:00",
     "pdf_page_start": 43,
     "pdf_page_end": 43,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -424007,7 +424007,7 @@
       "Osborne, A."
     ],
     "title": "Mineralogické výzkumy v Ochtinské aragonitové jeskyni",
-    "pages": "7-11",
+    "pages": "7-12",
     "extras": [],
     "year": 1998,
     "volume": "3",
@@ -424025,8 +424025,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 9,
-    "pdf_page_end": 13,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 14,
+    "pdf_page_offset": 2,
     "caves": [
       "Ochtinská aragonitová jaskyňa"
     ],
@@ -424133,7 +424133,7 @@
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 14,
     "pdf_page_end": 15,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Domica"
     ],
@@ -424435,7 +424435,7 @@
       "Fulín, M."
     ],
     "title": "Výskyt netopierov počas roka v podzemných priestoroch Jasovskej skaly",
-    "pages": "19-20",
+    "pages": "19-21",
     "extras": [],
     "year": 1998,
     "volume": "3",
@@ -424453,8 +424453,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 21,
-    "pdf_page_end": 22,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 23,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -425277,7 +425277,7 @@
       "Lucinkiewicz, A."
     ],
     "title": "Náučný chodník k Demänovskej ľadovej jaskyni",
-    "pages": "28",
+    "pages": "28-29",
     "extras": [],
     "year": 1998,
     "volume": "3",
@@ -425295,8 +425295,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 30,
-    "pdf_page_end": 30,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 31,
+    "pdf_page_offset": 2,
     "caves": [
       "Demänovská ľadová jaskyňa"
     ],
@@ -425489,7 +425489,7 @@
       "Bella, P."
     ],
     "title": "Poznatky zo študijnej cesty po sprístupnených jaskyniach Švajčiarska",
-    "pages": "31-32",
+    "pages": "31-33",
     "extras": [],
     "year": 1998,
     "volume": "3",
@@ -425507,8 +425507,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 33,
-    "pdf_page_end": 34,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 35,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -426847,7 +426847,7 @@
       "Lucinkiewicz, A."
     ],
     "title": "Seminár „Ochrana krasových javov a krasových území“",
-    "pages": "44",
+    "pages": "44-45",
     "extras": [],
     "year": 1998,
     "volume": "3",
@@ -426865,8 +426865,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 46,
-    "pdf_page_end": 46,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 47,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -427159,7 +427159,7 @@
       "Lucinkiewicz, A."
     ],
     "title": "Protection and Medical Utilization of Karst Environment",
-    "pages": "45",
+    "pages": "45-46",
     "extras": [],
     "year": 1998,
     "volume": "3",
@@ -427177,8 +427177,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 47,
-    "pdf_page_end": 47,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 48,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -427492,7 +427492,7 @@
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 49,
     "pdf_page_end": 49,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -427596,7 +427596,7 @@
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 49,
     "pdf_page_end": 49,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -427700,7 +427700,7 @@
     "created_at": "2026-06-19T18:36:03.121846+00:00",
     "pdf_page_start": 49,
     "pdf_page_end": 49,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -428946,7 +428946,7 @@
       "Bernadovič, F."
     ],
     "title": "K problematike ohrozenia a ochrany európskych podkovárov",
-    "pages": "19-20",
+    "pages": "19-21",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -428964,8 +428964,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 21,
-    "pdf_page_end": 22,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 23,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -429051,7 +429051,7 @@
       "Dzúr, J."
     ],
     "title": "Pavúčia jaskyňa - súčasť Demänovského jaskynného systému",
-    "pages": "21-22",
+    "pages": "21-23",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -429069,8 +429069,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 23,
-    "pdf_page_end": 24,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 25,
+    "pdf_page_offset": 2,
     "caves": [
       "Pavúčia jaskyňa"
     ],
@@ -429896,7 +429896,7 @@
       "Janíček, V."
     ],
     "title": "Stavebné úpravy vstupného areálu Važeckej jaskyne",
-    "pages": "27",
+    "pages": "27-28",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -429914,8 +429914,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 29,
-    "pdf_page_end": 29,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 30,
+    "pdf_page_offset": 2,
     "caves": [
       "Važecká jaskyňa"
     ],
@@ -430633,7 +430633,7 @@
       "Bernadovič, F."
     ],
     "title": "K 70. výročiu objavenia jaskyne Driny",
-    "pages": "33",
+    "pages": "33-34",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -430651,8 +430651,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 35,
-    "pdf_page_end": 35,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 36,
+    "pdf_page_offset": 2,
     "caves": [
       "Driny"
     ],
@@ -430739,7 +430739,7 @@
       "Bella, P."
     ],
     "title": "Poznatky zo študijnej cesty po sprístupnených jaskyniach Sardínie",
-    "pages": "34-35",
+    "pages": "34-36",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -430757,8 +430757,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 36,
-    "pdf_page_end": 37,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 38,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -430947,7 +430947,7 @@
       "Kadlec, J."
     ],
     "title": "Carlsbad Cavern versus Mammoth Cave",
-    "pages": "37-38",
+    "pages": "37-39",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -430965,8 +430965,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 39,
-    "pdf_page_end": 40,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 41,
+    "pdf_page_offset": 2,
     "caves": [
       "Carlsbad Cavern",
       "Mammoth Cave"
@@ -431177,7 +431177,7 @@
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 42,
     "pdf_page_end": 42,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Ali Sadr"
     ],
@@ -431264,7 +431264,7 @@
       "Bella, P."
     ],
     "title": "Pobrežné jaskyne a turizmus na Capri a Liparských ostrovoch",
-    "pages": "40",
+    "pages": "40-41",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -431282,8 +431282,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 42,
-    "pdf_page_end": 42,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 43,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -431578,7 +431578,7 @@
       "Bella, P."
     ],
     "title": "Medzinárodné sympózium ALCADI '98",
-    "pages": "42",
+    "pages": "42-43",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -431596,8 +431596,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 44,
-    "pdf_page_end": 44,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 45,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -431892,7 +431892,7 @@
       "Bella, P."
     ],
     "title": "4. odborný seminár pre pracovníkov sprístupnených jaskýň",
-    "pages": "44",
+    "pages": "44-45",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -431910,8 +431910,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 46,
-    "pdf_page_end": 46,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 47,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -432121,7 +432121,7 @@
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 48,
     "pdf_page_end": 48,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -432225,7 +432225,7 @@
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 48,
     "pdf_page_end": 48,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Demänovská jaskyňa slobody",
       "Demänovská ľadová jaskyňa"
@@ -432313,7 +432313,7 @@
       "Bella, P."
     ],
     "title": "Stanka Šebela: Tektonska zgradba sistema Postojnskih jam",
-    "pages": "46",
+    "pages": "46-47",
     "extras": [],
     "year": 1999,
     "volume": "4",
@@ -432331,8 +432331,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 48,
-    "pdf_page_end": 48,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 49,
+    "pdf_page_offset": 2,
     "caves": [
       "Postojnskih jam"
     ],
@@ -432438,7 +432438,7 @@
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 49,
     "pdf_page_end": 49,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Postojnska jama"
     ],
@@ -432544,7 +432544,7 @@
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 49,
     "pdf_page_end": 49,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Belianska jaskyňa"
     ],
@@ -432650,7 +432650,7 @@
     "created_at": "2026-06-19T18:40:24.926757+00:00",
     "pdf_page_start": 49,
     "pdf_page_end": 49,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -432754,7 +432754,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 5,
     "pdf_page_end": 8,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "jaskyňa Domica"
     ],
@@ -432860,7 +432860,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 8,
     "pdf_page_end": 11,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "jeskyně Repiská"
     ],
@@ -432968,7 +432968,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 11,
     "pdf_page_end": 14,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Demänovská jaskyňa slobody"
     ],
@@ -433075,7 +433075,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 14,
     "pdf_page_end": 16,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Demänovská jaskyňa slobody"
     ],
@@ -433181,7 +433181,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 17,
     "pdf_page_end": 19,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Demänovská jaskyňa mieru"
     ],
@@ -433290,7 +433290,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 19,
     "pdf_page_end": 20,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [],
     "caves_verified": false,
     "tags": [
@@ -433394,7 +433394,7 @@
     "created_at": "2026-06-19T18:44:56.356150+00:00",
     "pdf_page_start": 21,
     "pdf_page_end": 23,
-    "pdf_page_offset": 0,
+    "pdf_page_offset": 2,
     "caves": [
       "Demänovský jaskynný systém"
     ],
@@ -460686,7 +460686,7 @@
       "Barlog, M."
     ],
     "title": "Príspevok k poznaniu fauny pseudokrasovej Jaskyne pod Jankovcom 2 v Levočských vrchoch",
-    "pages": "63-65",
+    "pages": "63-66",
     "extras": [],
     "year": 2009,
     "volume": "14",
@@ -460704,8 +460704,8 @@
     "created_by": "codex_journal_issue_import",
     "created_at": "2026-06-19T18:52:57.648733+00:00",
     "pdf_page_start": 65,
-    "pdf_page_end": 67,
-    "pdf_page_offset": 0,
+    "pdf_page_end": 68,
+    "pdf_page_offset": 2,
     "caves": [
       "Jaskyňa pod Jankovcom 2"
     ],
