@@ -78,7 +78,9 @@ BAD_TEXT_LAYER_TOKENS = {
     "súcasnost",
     "udoli",
     "usmernuje",
-    "ved",
+    # "ved" intentionally absent: in this corpus it is almost always an
+    # abbreviation (ved. = vedúci/vedecký) or a fragment (vedľa, vedro,
+    # akadémie ved), not the particle veď; true Veď cases were fixed in text.
     "velke",
     "vitazne",
     "vítazne",
@@ -92,7 +94,8 @@ BAD_TEXT_LAYER_TOKENS = {
     "zahranicí",
     "zivot",
 }
-TOKEN_RE = re.compile(r"[0-9A-Za-zÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽáäčďéíĺľňóôŕšťúýž]+")
+# Czech letters ě/ř/ů included so e.g. jaskyně is one token, not "jaskyn"+"ě".
+TOKEN_RE = re.compile(r"[0-9A-Za-zÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽĚŘŮáäčďéíĺľňóôŕšťúýžěřů]+")
 
 
 def safe_name(url: str) -> str:
@@ -379,11 +382,21 @@ def text_quality_metrics(text: str) -> dict:
     tokens = TOKEN_RE.findall(text)
     bad_tokens: list[str] = []
     seen_bad: set[str] = set()
-    for token in tokens:
+    for match in TOKEN_RE.finditer(text):
+        token = match.group(0)
         folded = token.casefold()
-        if folded in BAD_TEXT_LAYER_TOKENS and folded not in seen_bad:
-            bad_tokens.append(token)
-            seen_bad.add(folded)
+        if folded not in BAD_TEXT_LAYER_TOKENS or folded in seen_bad:
+            continue
+        # Not a standalone word: hyphenated fragment (jaskyn-ná), URL/e-mail
+        # slug (…/jaskyna/…, riaditel@…), or glued to another letter.
+        prev = text[match.start() - 1:match.start()]
+        nxt = text[match.end():match.end() + 1]
+        if prev.isalpha() or nxt.isalpha():
+            continue
+        if (prev and prev in "/-@_") or (nxt and nxt in "-/@\u00ad"):
+            continue
+        bad_tokens.append(token)
+        seen_bad.add(folded)
 
     return {
         "chars": len(text),

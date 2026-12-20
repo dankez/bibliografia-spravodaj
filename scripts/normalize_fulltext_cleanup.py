@@ -20,6 +20,99 @@ HYPHEN_LINEBREAK_RE = re.compile(r"(?<=\w)-[ \t]*\n[ \t]*(?=\w)")
 MULTISPACE_RE = re.compile(r"[ \t]{3,}")
 TRAILING_SPACE_RE = re.compile(r"[ \t]+\n")
 
+# Unambiguous Slovak words whose diacritics were lost in PDF text layers
+# (č/ť/ď/ľ/ň/á... dropped). Same-length substitutions, case preserved.
+# "ved" and "dalsi" intentionally absent: ved is usually an abbreviation
+# (ved. = vedúci/vedecký) or fragment, dalsi may be Czech další.
+DIACRITIC_FIXES = {
+    "bezpecnost": "bezpečnosť",
+    "cinnost": "činnosť",
+    "clanku": "článku",
+    "clanok": "článok",
+    "clovek": "človek",
+    "dalsia": "ďalšia",
+    "dalsie": "ďalšie",
+    "dedicstvo": "dedičstvo",
+    "desatrocia": "desaťročia",
+    "dlzka": "dĺžka",
+    "hlbka": "hĺbka",
+    "jaskyn": "jaskýň",
+    "jaskyna": "jaskyňa",
+    "jaskýn": "jaskýň",
+    "ked": "keď",
+    "kolkokrat": "koľkokrát",
+    "ladove": "ľadové",
+    "ladovy": "ľadový",
+    "moznost": "možnosť",
+    "navstevnik": "návštevník",
+    "navstevnikov": "návštevníkov",
+    "nevyhnutnost": "nevyhnutnosť",
+    "objavitelská": "objaviteľská",
+    "oci": "oči",
+    "opytat": "opýtať",
+    "opýtat": "opýtať",
+    "organizacia": "organizácia",
+    "pozviechat": "pozviechať",
+    "publikacna": "publikačná",
+    "publikacná": "publikačná",
+    "riaditel": "riaditeľ",
+    "speleologicka": "speleologická",
+    "spristupnenych": "sprístupnených",
+    "sucasna": "súčasná",
+    "sucasne": "súčasne",
+    "sucasnost": "súčasnosť",
+    "súcasne": "súčasne",
+    "súcasnost": "súčasnosť",
+    "súcasná": "súčasná",
+    "udoli": "údolí",
+    "usmernuje": "usmerňuje",
+    "velke": "veľké",
+    "vitazne": "víťazne",
+    "vyhodnost": "výhodnosť",
+    "vyskumna": "výskumná",
+    "vítazne": "víťazne",
+    "výhodnost": "výhodnosť",
+    "zabezpecit": "zabezpečiť",
+    "zahranici": "zahraničí",
+    "zahranicne": "zahraničné",
+    "zahranicné": "zahraničné",
+    "zahranicí": "zahraničí",
+    "zivot": "život",
+}
+_DIACRITIC_TOKEN_RE = re.compile(r"[0-9A-Za-zÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽĚŘŮáäčďéíĺľňóôŕšťúýžěřů]+")
+
+
+def fix_diacritic_tokens(text: str) -> tuple[str, int]:
+    """Replace whole-token diacritic losses; skip URL/e-mail/hyphen fragments."""
+    out: list[str] = []
+    last = 0
+    changed = 0
+    for match in _DIACRITIC_TOKEN_RE.finditer(text):
+        token = match.group(0)
+        repl = DIACRITIC_FIXES.get(token.casefold())
+        if repl is None:
+            continue
+        prev = text[match.start() - 1:match.start()]
+        nxt = text[match.end():match.end() + 1]
+        if prev.isalpha() or nxt.isalpha():
+            continue
+        if (prev and prev in "/-@_") or (nxt and nxt in "-/@\u00ad"):
+            continue
+        repl = "".join(c.upper() if o.isupper() else c for o, c in zip(token, repl))
+        end = match.end()
+        # Apostrophe that encoded ť/ď/ľ/ň (ked' -> keď, riaditel' -> riaditeľ).
+        if end < len(text) and text[end] in ("'", "’") and repl[-1].casefold() in "ťďľň":
+            end += 1
+        out.append(text[last:match.start()])
+        out.append(repl)
+        last = end
+        changed += 1
+    if not changed:
+        return text, 0
+    out.append(text[last:])
+    return "".join(out), changed
+
+
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
@@ -64,8 +157,10 @@ def cleanup_text(text: str) -> tuple[str, dict[str, int]]:
         "hyphen_linebreaks": 0,
         "multispace_runs": 0,
         "trailing_space_lines": 0,
+        "diacritic_fixes": 0,
     }
     cleaned, stats["hidden_chars"] = clean_hidden_characters(text)
+    cleaned, stats["diacritic_fixes"] = fix_diacritic_tokens(cleaned)
     cleaned, stats["hyphen_linebreaks"] = HYPHEN_LINEBREAK_RE.subn("", cleaned)
     cleaned, stats["trailing_space_lines"] = TRAILING_SPACE_RE.subn("\n", cleaned)
     cleaned, stats["multispace_runs"] = MULTISPACE_RE.subn(" ", cleaned)
@@ -106,6 +201,7 @@ def main() -> int:
         "hyphen_linebreaks": 0,
         "multispace_runs": 0,
         "trailing_space_lines": 0,
+        "diacritic_fixes": 0,
     }
 
     for record in records:

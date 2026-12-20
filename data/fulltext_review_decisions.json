@@ -185,6 +185,64 @@
     },
     {
       "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:1349:low_text_density:verified-short-20261220",
+      "article_id": "1349",
+      "article_title": "Čína",
+      "article_url": "/clanky/1349/",
+      "year": "1997",
+      "pages": "69",
+      "primary_issue": "low_text_density",
+      "primary_label": "Nízka hustota textu",
+      "issue_codes": [
+        "low_text_density"
+      ],
+      "issue_labels": [
+        "Nízka hustota textu"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "420",
+      "words": "62",
+      "recommended_action": "Krátky oznam Čína na zdieľanej strane 69 (PDF 71) overený v PDF; kompletný, správne krátky.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2022/09/Spravodaj_SSS_4_1997.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:1349:very_short_text:9aa594add357f31c",
+      "article_id": "1349",
+      "article_title": "Čína",
+      "article_url": "/clanky/1349/",
+      "year": "1997",
+      "pages": "69",
+      "primary_issue": "very_short_text",
+      "primary_label": "Veľmi krátky text",
+      "issue_codes": [
+        "very_short_text"
+      ],
+      "issue_labels": [
+        "Veľmi krátky text"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "420",
+      "words": "62",
+      "recommended_action": "Krátky oznam Čína na zdieľanej strane 69 (PDF 71) overený v PDF; kompletný, správne krátky.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2022/09/Spravodaj_SSS_4_1997.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
       "decision": "rejected",
       "decision_key": "fulltext:1386:private_use_characters:29f800a3017cfa58",
       "article_id": "1386",
@@ -602,6 +660,37 @@
     },
     {
       "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:2157:very_short_text:c82b9a2908db18d2",
+      "article_id": "2157",
+      "article_title": "Cueva Charles Brewer (Chimantá), Cueva Ojos de Cristal (Roraima) the greatest quarzite caves of the world (table-moutains, Venezuela)",
+      "article_url": "/clanky/2157/",
+      "year": "2005",
+      "pages": "3-10",
+      "primary_issue": "very_short_text",
+      "primary_label": "Veľmi krátky text",
+      "issue_codes": [
+        "very_short_text",
+        "low_text_density"
+      ],
+      "issue_labels": [
+        "Veľmi krátky text",
+        "Nízka hustota textu"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "109",
+      "words": "18",
+      "recommended_action": "Článok je zo zvláštneho vydania pre 14. kongres UIS (Grécko), ale pdf_url ukazuje na Spravodaj 4/2005, kde článok nie je. Treba správne PDF zvláštneho vydania.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/SSS_2005_4.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
       "decision": "rejected",
       "decision_key": "fulltext:2191:residual_bad_diacritic_tokens:6090305e55f260c1",
       "article_id": "2191",
@@ -668,6 +757,122 @@
       "primary_issue": "residual_bad_diacritic_tokens",
       "note": "Jediný označený výraz je súčasť URL www.jaskyna.szm.sk, nie chýbajúca diakritika; overené podľa lokálneho PDF, strana 10.",
       "pdf_url": "https://sss.sk/wp-content/uploads/2011/10/Spravodaj-2007-2.pdf#page=10"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:2396:low_text_density:verified-short-20261220",
+      "article_id": "2396",
+      "article_title": "Blahoželáme",
+      "article_url": "/clanky/2396/",
+      "year": "2008",
+      "pages": "95",
+      "primary_issue": "low_text_density",
+      "primary_label": "Nízka hustota textu",
+      "issue_codes": [
+        "low_text_density"
+      ],
+      "issue_labels": [
+        "Nízka hustota textu"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "262",
+      "words": "41",
+      "recommended_action": "Krátke blahoželanie na strane 95 (PDF 97) overené v PDF; kompletné, správne krátke.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2011/10/Spravodaj-2008-1.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:2396:very_short_text:d13cccb0dc07209f",
+      "article_id": "2396",
+      "article_title": "Blahoželáme",
+      "article_url": "/clanky/2396/",
+      "year": "2008",
+      "pages": "95",
+      "primary_issue": "very_short_text",
+      "primary_label": "Veľmi krátky text",
+      "issue_codes": [
+        "very_short_text"
+      ],
+      "issue_labels": [
+        "Veľmi krátky text"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "262",
+      "words": "41",
+      "recommended_action": "Krátke blahoželanie na strane 95 (PDF 97) overené v PDF; kompletné, správne krátke.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2011/10/Spravodaj-2008-1.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:2397:low_text_density:verified-short-20261220",
+      "article_id": "2397",
+      "article_title": "Ospravedlnenie",
+      "article_url": "/clanky/2397/",
+      "year": "2008",
+      "pages": "95",
+      "primary_issue": "low_text_density",
+      "primary_label": "Nízka hustota textu",
+      "issue_codes": [
+        "low_text_density"
+      ],
+      "issue_labels": [
+        "Nízka hustota textu"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "225",
+      "words": "32",
+      "recommended_action": "Krátke ospravedlnenie na strane 95 (PDF 97) overené v PDF; kompletné, správne krátke.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2011/10/Spravodaj-2008-1.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:2397:very_short_text:51851279feb5000a",
+      "article_id": "2397",
+      "article_title": "Ospravedlnenie",
+      "article_url": "/clanky/2397/",
+      "year": "2008",
+      "pages": "95",
+      "primary_issue": "very_short_text",
+      "primary_label": "Veľmi krátky text",
+      "issue_codes": [
+        "very_short_text"
+      ],
+      "issue_labels": [
+        "Veľmi krátky text"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "225",
+      "words": "32",
+      "recommended_action": "Krátke ospravedlnenie na strane 95 (PDF 97) overené v PDF; kompletné, správne krátke.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2011/10/Spravodaj-2008-1.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
     },
     {
       "schema": "sss-bibliografia/fulltext-review/v1",
@@ -739,6 +944,64 @@
       "source_version": "v1.0.0-beta.20261204+43db085",
       "issue_number": "37",
       "reviewed_at": "2026-12-20T00:03:28.117476+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:27:low_text_density:verified-short-20261220",
+      "article_id": "27",
+      "article_title": "Návštevnosť slovenských jaskýň za 1. polrok 1970",
+      "article_url": "/clanky/27/",
+      "year": "1970",
+      "pages": "47",
+      "primary_issue": "low_text_density",
+      "primary_label": "Nízka hustota textu",
+      "issue_codes": [
+        "low_text_density"
+      ],
+      "issue_labels": [
+        "Nízka hustota textu"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "573",
+      "words": "157",
+      "recommended_action": "Ručne písaná tabuľka návštevnosti za I. polrok 1970 prepísaná z PDF s. 47 (PDF 48); kompletná, nízka hustota je daná tabuľkou.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/702.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "ok",
+      "decision_key": "fulltext:27:very_short_text:0a2163f5a7b7f548",
+      "article_id": "27",
+      "article_title": "Návštevnosť slovenských jaskýň za 1. polrok 1970",
+      "article_url": "/clanky/27/",
+      "year": "1970",
+      "pages": "47",
+      "primary_issue": "very_short_text",
+      "primary_label": "Veľmi krátky text",
+      "issue_codes": [
+        "very_short_text"
+      ],
+      "issue_labels": [
+        "Veľmi krátky text"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "573",
+      "words": "157",
+      "recommended_action": "Ručne písaná tabuľka návštevnosti za I. polrok 1970 prepísaná z PDF s. 47 (PDF 48); kompletná, nízka hustota je daná tabuľkou.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2017/10/702.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
     },
     {
       "schema": "sss-bibliografia/fulltext-review/v1",
@@ -5242,6 +5505,605 @@
       "source_version": "v1.0.0-beta.20261204+43db085",
       "issue_number": "24",
       "reviewed_at": "2026-12-20T00:03:22.635243+00:00"
+    },
+    {
+      "schema": "sss-bibliografia/fulltext-review/v1",
+      "decision": "needs_fix",
+      "decision_key": "fulltext:997:very_short_text:122122412a0aa0db",
+      "article_id": "997",
+      "article_title": "Do nového roku",
+      "article_url": "/clanky/997/",
+      "year": "1993",
+      "pages": "1",
+      "primary_issue": "very_short_text",
+      "primary_label": "Veľmi krátky text",
+      "issue_codes": [
+        "very_short_text",
+        "low_text_density"
+      ],
+      "issue_labels": [
+        "Veľmi krátky text",
+        "Nízka hustota textu"
+      ],
+      "issue_score": "350",
+      "text_status": "ok",
+      "text_source": "web_shards",
+      "text_chars": "54",
+      "words": "9",
+      "recommended_action": "Článok Do nového roku (tlačená s. 1) v skene Spravodaja 2/1993 chýba: PDF 1 obálka, 2 tiráž/foto, 3 titul, 4-5 obsah, 6 správa s. 4. Treba doplniť sken strany 1.",
+      "pdf_url": "https://sss.sk/wp-content/uploads/2022/12/Spravodaj_SSS_2_1993.pdf",
+      "source_generated_at": "",
+      "source_version": "bibliografia-553-kratke 2026-12-20",
+      "issue_number": "",
+      "reviewed_at": "2026-12-20T13:55:13.617425+00:00"
+    },
+    {
+      "decision_key": "fulltext:4037:low_text_density:b81c0478a2e2ecfc",
+      "article_id": "4037",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol z PDF s.1-2 (iný článok+obsah), článok je PDF 9-18",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3577:low_text_density:b25b94cc9ca3961c",
+      "article_id": "3577",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol len obsah (PDF4), telo je fontovo posunuté +31, dekódované",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3578:low_text_density:254fb69d9466e713",
+      "article_id": "3578",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len zoznam z PDF8, chýbali mapové strany 9-10; font dekódovaný",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2253:private_use_characters:1e3ef36ce5330f52",
+      "article_id": "2253",
+      "primary_issue": "private_use_characters",
+      "decision": "ok",
+      "note": "U+E073 = σ (smerodajná odchýlka)",
+      "action": "private"
+    },
+    {
+      "decision_key": "fulltext:4435:private_use_characters:48edd8a0c41f4219",
+      "article_id": "4435",
+      "primary_issue": "private_use_characters",
+      "decision": "ok",
+      "note": "U+E064 = δ (δ18O/δ13C)",
+      "action": "private"
+    },
+    {
+      "decision_key": "fulltext:3823:private_use_characters:f6ad516884e2f8ec",
+      "article_id": "3823",
+      "primary_issue": "private_use_characters",
+      "decision": "ok",
+      "note": "U+E000 = · v CaSO4·2H2O",
+      "action": "private"
+    },
+    {
+      "decision_key": "fulltext:3951:low_text_density:0e1bf45fe0b29628",
+      "article_id": "3951",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol z PDF23 (tabuľka iného článku)",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3952:low_text_density:b7589e0c065adf37",
+      "article_id": "3952",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol z PDF25 (literatúra iného článku)",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2349:low_text_density:9c8451c05739b560",
+      "article_id": "2349",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa na zdieľanej strane, kompletná",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:16:low_text_density:1e993234eb1d69c3",
+      "article_id": "16",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa, kompletná s podpisom",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:43:low_text_density:9376a2f60379afb9",
+      "article_id": "43",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa, kompletná s podpisom",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:48:low_text_density:73a20a3b4759e03b",
+      "article_id": "48",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "chýbal záver na PDF43 (Vyvieračka Medené Hámre+podpis)",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:5827:low_text_density:ad1747f85661e894",
+      "article_id": "5827",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "kompletný, foto/mapa; PDF archiv.smopaj 404",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:85:low_text_density:c86f1a3b8f1ee54a",
+      "article_id": "85",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "posunuté strany, text bol len záver z PDF17",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:86:low_text_density:87d2d32714793fc7",
+      "article_id": "86",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "posunuté strany; PDF20-21 sú obrázky formulára",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:5099:low_text_density:5f0c4194a910ed28",
+      "article_id": "5099",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "titul+resume kompletné, tabuľky; PDF archiv 404, neoverené v PDF",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:319:low_text_density:7efcada15fe0f90f",
+      "article_id": "319",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "kompletné, zdieľané strany",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:562:low_text_density:6162eea732a0eebe",
+      "article_id": "562",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa na zdieľanej strane",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:753:low_text_density:3b911f236ffcf3cc",
+      "article_id": "753",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text kompletný PDF49-53; strany 17-51 sú preklep za 47-51",
+      "action": "metadata"
+    },
+    {
+      "decision_key": "fulltext:765:low_text_density:ebc243f2649035bb",
+      "article_id": "765",
+      "primary_issue": "low_text_density",
+      "decision": "needs_fix",
+      "note": "anglická verzia v slovenskom PDF nie je; text je slovenský náprotivok",
+      "action": "needs_fix"
+    },
+    {
+      "decision_key": "fulltext:766:low_text_density:8924dd62d02cf9d3",
+      "article_id": "766",
+      "primary_issue": "low_text_density",
+      "decision": "needs_fix",
+      "note": "anglická verzia v slovenskom PDF nie je",
+      "action": "needs_fix"
+    },
+    {
+      "decision_key": "fulltext:767:low_text_density:5e6684bd32d7bf0a",
+      "article_id": "767",
+      "primary_issue": "low_text_density",
+      "decision": "needs_fix",
+      "note": "anglická verzia v slovenskom PDF nie je",
+      "action": "needs_fix"
+    },
+    {
+      "decision_key": "fulltext:768:low_text_density:4bb9c331b2d7fc68",
+      "article_id": "768",
+      "primary_issue": "low_text_density",
+      "decision": "needs_fix",
+      "note": "anglická verzia v slovenskom PDF nie je",
+      "action": "needs_fix"
+    },
+    {
+      "decision_key": "fulltext:769:low_text_density:b281e665bd83f219",
+      "article_id": "769",
+      "primary_issue": "low_text_density",
+      "decision": "needs_fix",
+      "note": "anglická verzia v slovenskom PDF nie je",
+      "action": "needs_fix"
+    },
+    {
+      "decision_key": "fulltext:794:low_text_density:35399f8afea1b654",
+      "article_id": "794",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "báseň na zdieľanej strane",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:796:low_text_density:f0b89c052699bd59",
+      "article_id": "796",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "báseň na zdieľanej strane",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:798:low_text_density:d55d1a7337903090",
+      "article_id": "798",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text obsahoval aj predchádzajúcu báseň Posledný sifón",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:5876:low_text_density:2a814c9aff359dd4",
+      "article_id": "5876",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text kompletný; pdf_end 232 je koniec zväzku, správne 17",
+      "action": "metadata"
+    },
+    {
+      "decision_key": "fulltext:925:low_text_density:299915bad5abf5d3",
+      "article_id": "925",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "báseň, zdieľaná strana",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1228:low_text_density:d430000a9dbd1d8e",
+      "article_id": "1228",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátke oznamy, kompletné",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1257:low_text_density:12fbb5c6f40e805f",
+      "article_id": "1257",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátky článok, zdieľaná strana",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:3843:low_text_density:202d9a57b021bd22",
+      "article_id": "3843",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana, chýbalo pokračovanie PDF25",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:1283:low_text_density:97ecc7bdaed2ff7a",
+      "article_id": "1283",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1312:low_text_density:8498b75a20be3476",
+      "article_id": "1312",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka spomienka",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1343:low_text_density:1b7aec2995f81103",
+      "article_id": "1343",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa, zdieľaná strana",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1432:low_text_density:094c45aa3b7c3f03",
+      "article_id": "1432",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "parte/foto strana bez textovej vrstvy, prepis kompletný",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1437:low_text_density:c2b5fbc85e9af611",
+      "article_id": "1437",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana tabuľky",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:1497:low_text_density:b6cdfb20a70ca636",
+      "article_id": "1497",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana recenzie",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:1705:low_text_density:dbce5a4cbcbe2372",
+      "article_id": "1705",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátky oznam",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:1958:low_text_density:b6e7e297abffdd6b",
+      "article_id": "1958",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol z predchádzajúceho článku; článok je PDF50-51",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:1965:low_text_density:3fba2379c19d5a1f",
+      "article_id": "1965",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "pdf_start 7 a text z PDF7-13 iných článkov",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2642:low_text_density:cd5de45d552944cc",
+      "article_id": "2642",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; PDF14 je foto strana",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2653:low_text_density:6020799358168231",
+      "article_id": "2653",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátky článok, zdieľaná strana",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:5653:low_text_density:86e1c036ba2debf4",
+      "article_id": "5653",
+      "primary_issue": "low_text_density",
+      "decision": "needs_fix",
+      "note": "text je iný článok (Veľké Prepadlé s.91-95); PDF archiv 404 aj Wayback prázdny, rozsah PDF5-26 odvodený od susedov, neoverený",
+      "action": "needs_fix"
+    },
+    {
+      "decision_key": "fulltext:2079:low_text_density:a03e6d0f563167d5",
+      "article_id": "2079",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvé 3 strany správy",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2241:low_text_density:1449c81744827895",
+      "article_id": "2241",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátky oznam",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:2265:low_text_density:21d149572ff2af84",
+      "article_id": "2265",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "zoznam jubilantov, zdieľaná strana",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:2272:low_text_density:29f6e934815e78df",
+      "article_id": "2272",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:2445:low_text_density:3abb43e70a315f6b",
+      "article_id": "2445",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "krátka správa",
+      "action": "ok"
+    },
+    {
+      "decision_key": "fulltext:4771:low_text_density:b5e6a92c2d2175b6",
+      "article_id": "4771",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len posledná strana (PDF66)",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2778:low_text_density:71c41cce3aac9fde",
+      "article_id": "2778",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2805:low_text_density:da483a16d03164a5",
+      "article_id": "2805",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bola reklama z PDF48; článok PDF26-29 (dvojstrany) + mapová príloha PDF46-47",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2855:low_text_density:00b8ee7f0b0ad5ca",
+      "article_id": "2855",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2929:low_text_density:33a1ae52e329f3df",
+      "article_id": "2929",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:2981:low_text_density:b0eed37fd3fd8c80",
+      "article_id": "2981",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol obsah PDF4-5, správa je PDF6-8",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3020:low_text_density:d67dbad32f2c8206",
+      "article_id": "3020",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bola mapa z PDF91; článok PDF60-61",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3057:low_text_density:01f8996eef05af0b",
+      "article_id": "3057",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:4484:low_text_density:5cb1d732ac47d0f6",
+      "article_id": "4484",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len literatúra z PDF29; článok PDF23-28",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3095:low_text_density:a28041b1900dff12",
+      "article_id": "3095",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text bol obsah PDF4-5, správa je PDF6-8",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3183:low_text_density:41c2b712b9657f58",
+      "article_id": "3183",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3193:low_text_density:1f6ad309d87bdd21",
+      "article_id": "3193",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:4934:low_text_density:29bc7f2ee04e59fb",
+      "article_id": "4934",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len resume+literatúra, chýbalo telo",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:4962:low_text_density:b67e3b58346c6229",
+      "article_id": "4962",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len mapové listy, chýbal text PDF71-76",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3384:low_text_density:4b8a303fc2ff498d",
+      "article_id": "3384",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "sekcia s podčlánkami klubov; text bol prvý klub, nahradený obsahom sekcie",
+      "action": "section"
+    },
+    {
+      "decision_key": "fulltext:3430:low_text_density:5288ecc9082d6d16",
+      "article_id": "3430",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3517:low_text_density:120dc6d1accb90f8",
+      "article_id": "3517",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "text z PDF41-42 iného článku; článok PDF16-25",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3547:low_text_density:5d6a4bc78fb04bc9",
+      "article_id": "3547",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "sekcia, text je obsah sekcie (správne); len PDF rozsah +2",
+      "action": "metadata"
+    },
+    {
+      "decision_key": "fulltext:3665:low_text_density:e2c12f53f6f46d86",
+      "article_id": "3665",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3680:low_text_density:1ea467481b50bc9d",
+      "article_id": "3680",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3710:low_text_density:bfbf8933f0fe4269",
+      "article_id": "3710",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
+    },
+    {
+      "decision_key": "fulltext:3716:low_text_density:eb5516bb0643456a",
+      "article_id": "3716",
+      "primary_issue": "low_text_density",
+      "decision": "ok",
+      "note": "len prvá strana; offset +2",
+      "action": "reextract"
     }
   ]
 }
