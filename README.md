@@ -33,6 +33,14 @@ Aktuálny dataset obsahuje:
 
 Research manifest uvádza približne 65,8 milióna znakov a 10,3 milióna slov v spracovanom fulltexte. SQLite research databáza sa generuje lokálne a nie je commitovaná, pretože má viac ako 300 MB.
 
+## Aktuálny stav k 20. 12. 2026
+
+- Živý web beží na builde `v1.0.0-beta.20261220+5c287e9` (Cloudflare Pages nasadzuje automaticky z vetvy `main`).
+- **Errata issues:** z pôvodných 120 otvorených issues zostáva **1 otvorená** – [#127](https://github.com/dankez/bibliografia-spravodaj/issues/127) (článok 433, tlačené strany 1–3 chýbajú v skene, bez zdroja sa nedá overiť). Opravy sa robili vo veľkých dávkach a overovali v PDF: okrem iného patch dávka 51 článkov / 97 polí (Aragonit offset +2, orezané rozsahy strán, posunuté PDF strany v Spravodaji, autor článku 3044, názvy článkov 154/1905/2127), doplnenie fulltextu článkov Aragonit 2000 a prepísanie článkov 995 a 1432 zo skenu. Neplatné/testovacie/duplicitné issues sa zavreli s odôvodnením.
+- **Audit autorov „Anonymus“:** skontrolovaných 224 článkov (212 v PDF), pri **21 článkoch** sa našiel reálny autor a oprava je nasadená online (issue #169, commit `9d8fc40`), napríklad článok 5120 → Bárta, J., článok 353 → Petrová, Ž. Zvyšných 203 je väčšinou správne anonymných (úradné oznamy, nepodpísané správy).
+- **Exporty sa generujú automaticky:** workflow `.github/workflows/regenerate-exports.yml` (pozri časť Exporty bibliografie) pregeneruje HTML/MD/PDF/SQLite exporty pri zmene dát a commitne ich späť, takže exporty sedia s webom.
+- **Tlačidlo „Pomôcť 416“ a stránka `/kontrola/`:** číslo 416 je starý počet incidentov z auditu z 4. 12. 2026 a po opravách sa zoznam zatiaľ nepregneroval, takže **nejde o aktuálny počet chýb**. Automatická regenerácia zoznamu chýb (nový audit dát + GitHub Action pri zmene dát) je rozpracovaná; do jej nasadenia treba počet 416 brať len ako historický údaj.
+
 ## Admin login na Cloudflare Pages
 
 Admin rozhranie `/admin/opravy/` nepoužíva Cloudflare Access. Chráni ho jednoduché serverové prihlásenie heslom:
@@ -286,6 +294,8 @@ Typický príkaz na regenerovanie verejných exportov:
 python3 scripts/generate_public_exports.py
 ```
 
+Od 20. 12. 2026 sa exporty **regenerujú automaticky** cez GitHub Actions workflow `.github/workflows/regenerate-exports.yml` („Regenerate public exports“). Spúšťa sa pri pushi do `main`, ktorý zmení `data/articles_with_urls.json` alebo exportné skripty (`scripts/generate_public_exports.py`, `scripts/export_lalkovic_format.py`, `scripts/export_public_sqlite.py`), a dá sa spustiť aj ručne cez `workflow_dispatch`. Beží na `ubuntu-22.04` (kvôli `wkhtmltopdf`, inštaluje aj `libimage-exiftool-perl` pre PDF metadáta), spustí `generate_public_exports.py` a zmenené súbory v `data/exports` a `web/public/exports` commitne späť ako `github-actions[bot]`; ak sa exporty nezmenili, nič necommituje. Keďže commituje len exportné priečinky, nevzniká slučka a Cloudflare Pages potom nasadí aktuálne exporty spolu s webom. Exporty v `/exports/` sú teda statické súbory, ale po každej zmene dát ich workflow pregeneruje, takže nezostanú zastarané. Prvý úspešný beh vytvoril commit `5c287e9`.
+
 Výstupy:
 
 - TXT pre jednoduchú kontrolu,
@@ -367,7 +377,7 @@ Schvaľovanie prebieha v admin rozhraní `/admin/opravy/`:
 5. GitHub Actions spustí `scripts/apply_errata_issue.py`, znovu načíta issue, overí JSON diff, skontroluje konflikty voči aktuálnym dátam, upraví `data/articles_with_urls.json` aj `web/src/data/articles.json`, vytvorí commit a zavrie issue.
 6. Push do `main` automaticky spustí nový Cloudflare Pages deploy.
 
-Ak sa článok medzi nahlásením a schválením zmenil, workflow skončí chybou a issue ostane otvorené na ručnú kontrolu. Bežné čakanie na live web je približne 2 až 5 minút po commite, podľa fronty Cloudflare Pages.
+Ak sa článok medzi nahlásením a schválením zmenil, workflow skončí chybou a issue ostane otvorené na ručnú kontrolu. Workflow prijíma aj viac čísel issues naraz (čiarkou oddelené) a dávkové opravy bez JSON bloku v issue (`batch_diff` v `scripts/apply_errata_issue.py`), čo sa použilo pri hromadnom čistení issues v decembri 2026 (120 → 1 otvorená, pozri Aktuálny stav). Bežné čakanie na live web je približne 2 až 5 minút po commite, podľa fronty Cloudflare Pages.
 
 Bezpečnostný model:
 
@@ -445,8 +455,8 @@ Bez Ollamy je stále možné robiť bibliografiu, fulltext, exporty aj web. Visi
 5. Rebuildnúť research databázu.
 6. Pre nové čísla spustiť prísnu detekciu máp/plánov.
 7. Aplikovať potvrdené mapové nálezy do článkových JSON dát.
-8. Regenerovať Danko exporty.
-9. Skopírovať alebo publikovať exporty do verejnej časti webu.
+8. Danko exporty sa po pushi zmeny dát regenerujú automaticky cez workflow `regenerate-exports.yml` (ručne: `python3 scripts/generate_public_exports.py`).
+9. Overiť, že workflow commitol aktuálne exporty do `web/public/exports/`.
 10. Spustiť web build.
 11. Overiť konkrétne PDF odkazy na problematických článkoch.
 12. Commitnúť a pushnúť verziu.
@@ -558,4 +568,5 @@ Najbližšie vhodné smerovanie:
 - doplniť viac AI znalostných obohatení fulltextu cez lacnejší lokálny alebo dávkový režim,
 - vytvoriť samostatnú funkciu na generovanie tematických článkov z research databázy,
 - doplniť redakčný workflow pre komunitné errata,
+- dokončiť automatickú regeneráciu zoznamu chýb pre `/kontrola/` (nový audit dát po opravách + GitHub Action pri zmene dát), aby tlačidlo „Pomôcť“ ukazovalo aktuálny počet, nie historických 416 z 4. 12. 2026,
 - pridať export jednej jaskyne alebo jednej témy ako podklad pre odborný článok.

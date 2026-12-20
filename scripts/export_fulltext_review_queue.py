@@ -189,11 +189,31 @@ def resolved_decision_keys(decisions: dict[str, Any]) -> set[str]:
     }
 
 
+def resolved_article_issues(decisions: dict[str, Any]) -> set[tuple[str, str]]:
+    """Latest decision per article+issue, for audits rebuilt from new text.
+
+    A rebuilt audit changes text_chars/words, so the stored decision_key no
+    longer matches even though a human already resolved that article+issue.
+    The newest decision wins, so a later needs_fix reopens the incident.
+    """
+    latest: dict[tuple[str, str], dict[str, Any]] = {}
+    for item in decisions.get("decisions", []):
+        article_id = str(item.get("article_id") or "")
+        primary_issue = str(item.get("primary_issue") or "")
+        if not article_id or not primary_issue:
+            continue
+        key = (article_id, primary_issue)
+        if key not in latest or str(item.get("reviewed_at") or "") >= str(latest[key].get("reviewed_at") or ""):
+            latest[key] = item
+    return {key for key, item in latest.items() if item.get("decision") in RESOLVED_DECISIONS}
+
+
 def build_queue(
     audit: dict[str, Any], decisions: dict[str, Any] | None = None,
     articles: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     resolved_keys = resolved_decision_keys(decisions or {})
+    resolved_pairs = resolved_article_issues(decisions or {})
     articles_by_id = {str(article["id"]): article for article in articles or []}
     auto_fixable_records_excluded = sum(
         1
@@ -207,7 +227,12 @@ def build_queue(
         for record in audit.get("records", [])
         if not record.get("ignored_reason") and human_review_issues(record)
     ]
-    incidents = [incident for incident in all_incidents if incident.get("decision_key") not in resolved_keys]
+    incidents = [
+        incident
+        for incident in all_incidents
+        if incident.get("decision_key") not in resolved_keys
+        and (str(incident.get("id") or ""), str(incident.get("primary_issue") or "")) not in resolved_pairs
+    ]
     incidents.sort(
         key=lambda item: (
             -int(item.get("issue_score") or 0),
