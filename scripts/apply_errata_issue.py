@@ -330,7 +330,8 @@ BATCH_DIFF = [[154, 'title', 'A nakoniec trochu humoru', 'A nakoniec aj trochu h
 # Anonymous-author audit 2026-12-20: real authors verified in PDF signatures/TOC.
 ANON_DIFF = [[64, 'authors', ['Anonymus'], ['Organizačný výbor JT 1971']], [157, 'authors', ['Anonymus'], ['/La/']], [158, 'authors', ['Anonymus'], ['/lt/']], [222, 'authors', ['Anonymus'], ['Droppová, E.']], [272, 'authors', ['Anonymus'], ['Droppová, E.']], [280, 'authors', ['Anonymus'], ['Droppová, E.']], [300, 'authors', ['Anonymus'], ['Kolektív jaskyniarov OS Harmanec']], [353, 'authors', ['Anonymus'], ['Petrová, Ž.']], [377, 'authors', ['ANONYMUS'], ['Účastníci konferencie']], [379, 'authors', ['ANONYMUS'], ['Komisia pre speleologickú dokumentáciu SSS']], [380, 'authors', ['ANONYMUS'], ['Výbor Komisie pre speleologickú dokumentáciu']], [1283, 'authors', ['Anonymus'], ['Speleoclub Chočské vrchy']], [1353, 'authors', ['Anonymus'], ['H. Z.']], [2445, 'authors', ['Anonymus'], ['Tulis, J.']], [2741, 'authors', ['Anonymus'], ['Brodňanský, J.', 'Holúbek, P.']], [2915, 'authors', ['Anonymus'], ['Plowman, C.', 'Butler, D.']], [3273, 'authors', ['Anonymus'], ['Tulis, J.']], [3296, 'authors', ['Holúbek, P.', 'Anonymus'], ['Holúbek, P.', 'Imrich, P.', 'Pokrievka, P.', 'Votoupal, S.', 'Vrbičan, M.', 'Herčút, P.']], [3379, 'authors', ['Anonymus'], ['Repaszký, M.']], [4535, 'authors', ['Anonymus'], ['Redakcia časopisu Aragonit']], [5120, 'authors', ['Anonymus'], ['Bárta, J.']]]
 
-def apply_batch_diff() -> None:
+def apply_batch_diff() -> list[str]:
+    changed_files=[]
     for path in ARTICLE_PATHS:
         articles = json.loads(path.read_text(encoding="utf-8"))
         by_id = {str(a.get("id")): a for a in articles}
@@ -344,6 +345,8 @@ def apply_batch_diff() -> None:
                 changed = True
         if changed:
             path.write_text(json.dumps(articles, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            changed_files.append(str(path))
+    return changed_files
 
 
 def write_output(name: str, value: str) -> None:
@@ -360,9 +363,21 @@ def main() -> int:
     if not token or not repo or not issue_number:
         raise RuntimeError("Chýba GITHUB_TOKEN, GITHUB_REPOSITORY alebo ISSUE_NUMBER.")
 
-    apply_batch_diff()
+    batch_changed_files = apply_batch_diff()
     issue = github_api(f"/repos/{{repository}}/issues/{issue_number}", token, repo)
-    patch = extract_json_patch(issue.get("body", ""))
+    try:
+        patch = extract_json_patch(issue.get("body", ""))
+    except ValueError:
+        # Batch-only issue (e.g. #169 ANON_DIFF): JSON patch is optional
+        # when the verified batch diff applies.
+        write_output("article_id", "batch")
+        write_output("changed_fields", "batch_diff")
+        write_output("changed_files", ",".join(batch_changed_files))
+        write_output("source_version", "batch")
+        write_output("structured_type", "batch_diff")
+        print(f"Applied batch diff for issue #{issue_number} (no JSON patch).")
+        print(f"Changed files: {', '.join(batch_changed_files) if batch_changed_files else 'none'}")
+        return 0
     if patch["schema"] == ARTICLE_EDIT_SCHEMA:
         changed_files = [str(path) for path in ARTICLE_PATHS if apply_patch_to_file(path, patch)]
         changed_fields = ",".join(patch["changed_fields"])
