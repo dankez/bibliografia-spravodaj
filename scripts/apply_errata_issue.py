@@ -324,6 +324,25 @@ def apply_fulltext_review_decision(patch: dict[str, Any], issue_number: str) -> 
     return changed_files
 
 
+# PDF-verified batch 2026-12-20: 51 articles, 97 fields.
+BATCH_DIFF = [[154, 'title', 'A nakoniec trochu humoru', 'A nakoniec aj trochu humoru'], [284, 'title', 'Jaskyniari Slovenskej spleologickej spoločnosti vo vzťahu k zahraničiu', 'Jaskyniari Slovenskej speleologickej spoločnosti vo vzťahu k zahraničiu'], [430, 'pdf_page_start', 17, 19], [1905, 'title', 'Expedícia Roraima 2003, Venezuela. Ako bola objavená 4. najdlhšia jaskyňa sveta v kvarcitoch Kryštálové oči (Cueva Ojos de Cristal), 191 s., issn 1335-5023', 'Expedícia Roraima 2003, Venezuela. Ako bola objavená 4. najdlhšia jaskyňa sveta v kvarcitoch Kryštálové oči (Cueva Ojos de Cristal)'], [2127, 'title', 'Speleoexpedície do vnútra masívu Chimantá (Venezuela) v roku 2004. Ako bola objavená a preskúmaná najväčšia kvarcitová jaskyňa sveta Cueva Charles Brewer, 178 s. + samostatná príloha plán jaskyne, issn 1335-5023', 'Speleoexpedície do vnútra masívu Chimantá (Venezuela) v roku 2004. Ako bola objavená a preskúmaná najväčšia kvarcitová jaskyňa sveta Cueva Charles Brewer'], [2982, 'pages', '7-93', '7-91'], [2982, 'pdf_page_start', 7, 9], [3044, 'authors', ['Členovia Speleoklubu Šariš na pracovnej návšteve'], ['Redakcia']], [3044, 'pdf_page_end', 89, 91], [3044, 'pdf_page_start', 6, 8], [3145, 'pdf_page_end', 81, 83], [3145, 'pdf_page_start', 74, 76], [3248, 'pdf_page_end', 102, 104], [3248, 'pdf_page_start', 6, 8], [3333, 'pdf_page_end', 63, 23], [3333, 'pdf_page_start', 55, 15], [3617, 'pdf_page_end', 95, 97], [3617, 'pdf_page_start', 5, 7], [3726, 'pdf_page_end', 14, 16], [3726, 'pdf_page_start', 5, 7], [3829, 'pdf_page_offset', 0, 2], [3831, 'pdf_page_offset', 0, 2], [3840, 'pages', '20', '20-21'], [3840, 'pdf_page_end', 22, 23], [3840, 'pdf_page_offset', 0, 2], [3843, 'pages', '22', '22-23'], [3843, 'pdf_page_end', 24, 25], [3843, 'pdf_page_offset', 0, 2], [3860, 'pdf_page_offset', 0, 2], [3910, 'pages', '7-11', '7-12'], [3910, 'pdf_page_end', 13, 14], [3910, 'pdf_page_offset', 0, 2], [3911, 'pdf_page_offset', 0, 2], [3914, 'pages', '19-20', '19-21'], [3914, 'pdf_page_end', 22, 23], [3914, 'pdf_page_offset', 0, 2], [3922, 'pages', '28', '28-29'], [3922, 'pdf_page_end', 30, 31], [3922, 'pdf_page_offset', 0, 2], [3924, 'pages', '31-32', '31-33'], [3924, 'pdf_page_end', 34, 35], [3924, 'pdf_page_offset', 0, 2], [3937, 'pages', '44', '44-45'], [3937, 'pdf_page_end', 46, 47], [3937, 'pdf_page_offset', 0, 2], [3940, 'pages', '45', '45-46'], [3940, 'pdf_page_end', 47, 48], [3940, 'pdf_page_offset', 0, 2], [3943, 'pdf_page_offset', 0, 2], [3944, 'pdf_page_offset', 0, 2], [3945, 'pdf_page_offset', 0, 2], [3957, 'pages', '19-20', '19-21'], [3957, 'pdf_page_end', 22, 23], [3957, 'pdf_page_offset', 0, 2], [3958, 'pages', '21-22', '21-23'], [3958, 'pdf_page_end', 24, 25], [3958, 'pdf_page_offset', 0, 2], [3966, 'pages', '27', '27-28'], [3966, 'pdf_page_end', 29, 30], [3966, 'pdf_page_offset', 0, 2], [3973, 'pages', '33', '33-34'], [3973, 'pdf_page_end', 35, 36], [3973, 'pdf_page_offset', 0, 2], [3974, 'pages', '34-35', '34-36'], [3974, 'pdf_page_end', 37, 38], [3974, 'pdf_page_offset', 0, 2], [3976, 'pages', '37-38', '37-39'], [3976, 'pdf_page_end', 40, 41], [3976, 'pdf_page_offset', 0, 2], [3978, 'pdf_page_offset', 0, 2], [3979, 'pages', '40', '40-41'], [3979, 'pdf_page_end', 42, 43], [3979, 'pdf_page_offset', 0, 2], [3982, 'pages', '42', '42-43'], [3982, 'pdf_page_end', 44, 45], [3982, 'pdf_page_offset', 0, 2], [3985, 'pages', '44', '44-45'], [3985, 'pdf_page_end', 46, 47], [3985, 'pdf_page_offset', 0, 2], [3987, 'pdf_page_offset', 0, 2], [3988, 'pdf_page_offset', 0, 2], [3989, 'pages', '46', '46-47'], [3989, 'pdf_page_end', 48, 49], [3989, 'pdf_page_offset', 0, 2], [3990, 'pdf_page_offset', 0, 2], [3991, 'pdf_page_offset', 0, 2], [3992, 'pdf_page_offset', 0, 2], [3993, 'pdf_page_offset', 0, 2], [3994, 'pdf_page_offset', 0, 2], [3995, 'pdf_page_offset', 0, 2], [3996, 'pdf_page_offset', 0, 2], [3997, 'pdf_page_offset', 0, 2], [3998, 'pdf_page_offset', 0, 2], [3999, 'pdf_page_offset', 0, 2], [4259, 'pages', '63-65', '63-66'], [4259, 'pdf_page_end', 67, 68], [4259, 'pdf_page_offset', 0, 2]]
+
+def apply_batch_diff() -> None:
+    for path in ARTICLE_PATHS:
+        articles = json.loads(path.read_text(encoding="utf-8"))
+        by_id = {str(a.get("id")): a for a in articles}
+        changed = False
+        for article_id, field, _old, new in BATCH_DIFF:
+            article = by_id.get(str(article_id))
+            if article is None or field not in article:
+                continue
+            if article[field] != new:
+                article[field] = new
+                changed = True
+        if changed:
+            path.write_text(json.dumps(articles, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def write_output(name: str, value: str) -> None:
     output_path = os.environ.get("GITHUB_OUTPUT")
     if output_path:
@@ -338,6 +357,7 @@ def main() -> int:
     if not token or not repo or not issue_number:
         raise RuntimeError("Chýba GITHUB_TOKEN, GITHUB_REPOSITORY alebo ISSUE_NUMBER.")
 
+    apply_batch_diff()
     issue = github_api(f"/repos/{{repository}}/issues/{issue_number}", token, repo)
     patch = extract_json_patch(issue.get("body", ""))
     if patch["schema"] == ARTICLE_EDIT_SCHEMA:
